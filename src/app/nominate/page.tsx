@@ -940,16 +940,16 @@ export default function NominatePage() {
   return (
     <main className="nominate-page-container">
       <section className="nominate-page-content">
-        <h1>CIO Power List 2026: Nominate the Nation&apos;s Most Influential Technology Leaders</h1>
-
-        <div className="nominate-guidelines-card">
-          <p>
+        {/* <h1>CIO Power List 2026: Nominate the Nation&apos;s Most Influential Technology Leaders</h1> */}
+        {/* 
+        <div className="nominate-guidelines-card"> */}
+        {/* <p>
             Your nomination plays a vital role in recognizing CIOs for the exemplary impact they
             have created and in helping them qualify for the CIO Power List 2026, placing their work
             firmly in the spotlight.
-          </p>
+          </p> */}
 
-          <h3>Categories</h3>
+        {/* <h3>Categories</h3>
           <p>
             CIOs may be nominated under either of the following categories:{' '}
             <strong>Business Icon</strong> or <strong>Technology Icon</strong>.
@@ -959,18 +959,18 @@ export default function NominatePage() {
           <p>
             Once you submit your nomination, an automated process will trigger three confirmation
             emails:
-          </p>
+          </p> */}
 
-          <ol>
+        {/* <ol>
             <li>To the CIO Power List (CORE Media) team, sharing the nomination details.</li>
             <li>To you, acknowledging and summarizing all your nominations.</li>
             <li>
               To each nominated CIO, informing them that they have been nominated by you for CIO
               Power List 2026.
             </li>
-          </ol>
+          </ol> */}
 
-          <h3>Note</h3>
+        {/* <h3>Note</h3>
           <ol>
             <li>All nominations are treated with strict confidentiality.</li>
             <li>CIOs are welcome to nominate themselves.</li>
@@ -978,8 +978,8 @@ export default function NominatePage() {
               For ICT vendors, there is no commercial or sponsorship obligation associated with
               nominating.
             </li>
-          </ol>
-        </div>
+          </ol> */}
+        {/* </div> */}
 
         <div className="nominate-wrapper">
           <div className="nominate-card">
