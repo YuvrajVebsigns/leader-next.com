@@ -91,6 +91,10 @@ export default function BlogsSection() {
     return typeof blog.engagement?.commentsCount === 'number' ? blog.engagement.commentsCount : 0;
   }
 
+  function getBlogDescription(blog: WebsiteBlogItem) {
+    return blog.excerpt?.trim() || blog.seo?.metaDescription?.trim() || '';
+  }
+
   async function handleLikeClick(e: React.MouseEvent<HTMLButtonElement>, blogId?: string) {
     e.stopPropagation();
     e.preventDefault();
@@ -216,7 +220,7 @@ export default function BlogsSection() {
                 <BlogCard
                   title={blog.title}
                   authorName={blog.author?.name || blog.author?.fullName || 'CORE Media Team'}
-                  excerpt={blog.excerpt}
+                  excerpt={getBlogDescription(blog)}
                   image={getWebsiteBlogImage(blog)}
                   imageAlt={blog.title}
                   href={`/blog/${blog.slug}`}

@@ -9,6 +9,10 @@ export const metadata: Metadata = {
   description: 'Contact CORE Media Group for LeaderNext partnership and general enquiries.',
 };
 
+function getGmailComposeUrl(email: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+}
+
 function ContactCard({
   icon,
   title,
@@ -41,7 +45,11 @@ export default function ContactUsPage() {
           <div className="contact-partners">
             <div className="contact-person">
               <strong>Sudhir Kamath</strong>
-              <a href="mailto:sudhir@core-mediagroup.com">
+              <a
+                href={getGmailComposeUrl('sudhir@core-mediagroup.com')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Mail size={14} aria-hidden="true" />
                 <span>sudhir@core-mediagroup.com</span>
               </a>
@@ -53,7 +61,11 @@ export default function ContactUsPage() {
                 <Phone size={14} aria-hidden="true" />
                 <span>+ 91 – 75060 35537</span>
               </a>
-              <a href="mailto:sadanand.manda@core-mediagroup.com">
+              <a
+                href={getGmailComposeUrl('sadanand.manda@core-mediagroup.com')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Mail size={14} aria-hidden="true" />
                 <span>sadanand.manda@core-mediagroup.com</span>
               </a>
@@ -83,14 +95,24 @@ export default function ContactUsPage() {
         </ContactCard>
 
         <ContactCard icon={<Mail size={18} />} title="For Sales Enquiries">
-          <a className="contact-info-link" href="mailto:sales@core-mediagroup.com">
+          <a
+            className="contact-info-link"
+            href={getGmailComposeUrl('sales@core-mediagroup.com')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span>sales@core-mediagroup.com</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>
         </ContactCard>
 
         <ContactCard icon={<Mail size={18} />} title="For Any Query, Email Us At">
-          <a className="contact-info-link" href="mailto:contact@core-mediagroup.com">
+          <a
+            className="contact-info-link"
+            href={getGmailComposeUrl('contact@core-mediagroup.com')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <span>contact@core-mediagroup.com</span>
             <ArrowUpRight size={16} aria-hidden="true" />
           </a>

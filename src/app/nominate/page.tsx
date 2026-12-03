@@ -191,7 +191,7 @@
 //     setErrors(nextErrors);
 
 //     if (hasErrors) {
-//       setStatus('Please fix the errors marked in the form below.');
+//       setStatus('Please complete all required fields before submitting the nomination.');
 //       return;
 //     }
 
@@ -739,7 +739,7 @@ export default function NominatePage() {
     let hasErrors = false;
 
     if (!nominatorName.trim()) {
-      nextErrors.nominatorName = 'Nominator name is required.';
+      nextErrors.nominatorName = "CIO's name is required.";
       hasErrors = true;
     } else if (!nameRegex.test(nominatorName)) {
       nextErrors.nominatorName = 'Only alphabets are allowed.';
@@ -747,17 +747,17 @@ export default function NominatePage() {
     }
 
     if (!nominatorCompany.trim()) {
-      nextErrors.nominatorCompany = 'Company name is required.';
+      nextErrors.nominatorCompany = "CIO's company name is required.";
       hasErrors = true;
     }
 
     if (!nominatorCity.trim()) {
-      nextErrors.nominatorCity = 'City is required.';
+      nextErrors.nominatorCity = "CIO's city is required.";
       hasErrors = true;
     }
 
     if (!nominatorEmail.trim()) {
-      nextErrors.nominatorEmail = 'Email is required.';
+      nextErrors.nominatorEmail = "CIO's email is required.";
       hasErrors = true;
     } else if (!emailRegex.test(nominatorEmail)) {
       nextErrors.nominatorEmail = 'Enter a valid email.';
@@ -788,7 +788,7 @@ export default function NominatePage() {
       }
 
       if (!c.name.trim()) {
-        currentCioErrors.name = 'CIO name is required.';
+        currentCioErrors.name = 'ICT Vendor name is required.';
         hasErrors = true;
       } else if (!nameRegex.test(c.name)) {
         currentCioErrors.name = 'Only alphabets are allowed.';
@@ -796,7 +796,7 @@ export default function NominatePage() {
       }
 
       if (!c.company.trim()) {
-        currentCioErrors.company = 'CIO company is required.';
+        currentCioErrors.company = 'ICT  company is required.';
         hasErrors = true;
       }
 
@@ -825,7 +825,7 @@ export default function NominatePage() {
     setErrors(nextErrors);
 
     if (hasErrors) {
-      setStatus('Please fix the errors marked in the form below.');
+      setStatus('Please complete all required fields before submitting the nomination.');
       return;
     }
 
@@ -1112,7 +1112,7 @@ export default function NominatePage() {
                           }
                         }}
                         maxLength={10}
-                        placeholder="9876543210"
+                        placeholder="9XXXXXXXX0"
                         className="nominate-input-field"
                       />
                       {errors.nominatorContact && (
@@ -1170,35 +1170,39 @@ export default function NominatePage() {
                           )}
                         </label>
 
-                        {c.categoryId && (
-                          <label className="nominate-label">
-                            Subcategory *
-                            <CustomDropdown
-                              id={`nominate-subcategory-${idx}`}
-                              ariaLabel="Subcategory"
-                              value={c.subCategoryId}
-                              placeholder="Select Subcategory"
-                              options={nominationSubcategories
-                                .filter(
-                                  (subcategory) =>
-                                    getSubcategoryCategoryId(subcategory) === c.categoryId,
-                                )
-                                .map((subcategory) => ({
-                                  value: subcategory.id,
-                                  label: subcategory.name,
-                                }))}
-                              disabled={nominationOptionsLoading || isSubmitting}
-                              onChange={(subcategoryId) =>
-                                updateCio(idx, 'subCategoryId', subcategoryId)
-                              }
-                            />
-                            {errors.cios?.[idx]?.subCategoryId && (
-                              <div className="registration-error">
-                                {errors.cios[idx].subCategoryId}
-                              </div>
-                            )}
-                          </label>
-                        )}
+                        <label className="nominate-label">
+                          Subcategory *
+                          <CustomDropdown
+                            id={`nominate-subcategory-${idx}`}
+                            ariaLabel="Subcategory"
+                            value={c.subCategoryId}
+                            placeholder={
+                              c.categoryId ? 'Select Subcategory' : 'First select a category'
+                            }
+                            options={
+                              c.categoryId
+                                ? nominationSubcategories
+                                    .filter(
+                                      (subcategory) =>
+                                        getSubcategoryCategoryId(subcategory) === c.categoryId,
+                                    )
+                                    .map((subcategory) => ({
+                                      value: subcategory.id,
+                                      label: subcategory.name,
+                                    }))
+                                : []
+                            }
+                            disabled={!c.categoryId || nominationOptionsLoading || isSubmitting}
+                            onChange={(subcategoryId) =>
+                              updateCio(idx, 'subCategoryId', subcategoryId)
+                            }
+                          />
+                          {errors.cios?.[idx]?.subCategoryId && (
+                            <div className="registration-error">
+                              {errors.cios[idx].subCategoryId}
+                            </div>
+                          )}
+                        </label>
 
                         <label className="nominate-label">
                           ICT Vendor Contact Name *
@@ -1295,7 +1299,12 @@ export default function NominatePage() {
 
         <div className="nominate-submit-row">
           {status && (
-            <p className="registration-status" style={{ marginBottom: '15px', color: 'red' }}>
+            <p
+              className="registration-status"
+              style={{ marginBottom: '15px', color: 'red' }}
+              role="alert"
+              aria-live="polite"
+            >
               {status}
             </p>
           )}
@@ -1310,10 +1319,10 @@ export default function NominatePage() {
             {isSubmitting ? 'Submitting...' : 'Submit'}
           </button>
 
-          <small className="nominate-submit-note">
+          {/* <small className="nominate-submit-note">
             By submitting you agree that nominated CIOs will be contacted. All nominations are
             confidential.
-          </small>
+          </small> */}
         </div>
       </section>
     </main>
