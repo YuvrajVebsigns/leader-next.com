@@ -1,7 +1,7 @@
 type PageHeroCardProps = {
   kicker: string;
   title: string;
-  description: string;
+  description?: string;
 };
 
 export default function PageHeroCard({ kicker, title, description }: PageHeroCardProps) {
@@ -9,7 +9,7 @@ export default function PageHeroCard({ kicker, title, description }: PageHeroCar
     <section className="winners-detail-card">
       <p className="winners-kicker">{kicker}</p>
       <h1>{title}</h1>
-      <p className="winners-detail-summary">{description}</p>
+      {description ? <p className="winners-detail-summary">{description}</p> : null}
     </section>
   );
 }

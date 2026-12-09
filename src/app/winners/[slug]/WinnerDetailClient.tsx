@@ -148,7 +148,7 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
         <section className="winners-detail-card">
           <p className="winners-kicker">Loading winner...</p>
 
-          <p>Fetching page data for {slug}.</p>
+          {/* <p>Fetching page data for {slug}.</p> */}
         </section>
       </main>
     );
@@ -333,14 +333,14 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
       ===================================== */}
 
       <section className="winners-detail-card">
-        <p className="winners-kicker">{kicker ?? 'Winners'}</p>
+        <p className="winners-kicker">{kicker || 'Winners Profile'}</p>
 
         <h1>{page.title}</h1>
 
-        <p>
+        {/* <p>
           Showcasing exceptional leaders who are driving digital transformation, business growth,
           and innovation across industries.
-        </p>
+        </p> */}
 
         {page.shortDescription ? (
           <p className="winners-detail-summary">{page.shortDescription}</p>
@@ -378,7 +378,7 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
         testimonialSections.map((section, sectionIndex) => (
           <section key={sectionIndex} className="winner-section-block">
             <div className="winner-section-header winner-section-header--centered">
-              <h2>{section.title || 'Winner Profiles'}</h2>
+              {/* <h2>{section.title || 'Winner Profiles'}</h2> */}
 
               <span>{section.testimonials.length} Members</span>
             </div>

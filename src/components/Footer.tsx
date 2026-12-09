@@ -8,6 +8,10 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/
 
 import { subscribeWebsiteEmail } from '@/services/subscribes.service';
 
+function getGmailComposeUrl(email: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+}
+
 export default function Footer() {
   const [subscribeEmail, setSubscribeEmail] = useState('');
   const [isSubscribing, setIsSubscribing] = useState(false);
@@ -81,20 +85,40 @@ export default function Footer() {
             ========================================= */}
 
             <div className="footer-widget footer-brand">
-              <Link href="/" className="footer-logo">
+              <h4 className="footer-brand-produced-title">PRODUCED BY</h4>
+              <div className="footer-logo">
                 <Image
-                  src="/assets/logo/leader-next-logo.png"
+                  src="/assets/logo/corelogo.png"
                   alt="Core Media"
-                  width={180}
-                  height={70}
+                  width={230}
+                  height={90}
                   priority
                 />
-              </Link>
+              </div>
 
-              {/* <p className="footer-description">
-                Developing personalized customer journeys to increase customer satisfaction,
-                engagement, and long-term loyalty for business growth.
-              </p> */}
+              <br />
+              <br />
+              <p className="footer-brand-site-prompt">To know more visit</p>
+              <a
+                className="footer-brand-site-link"
+                href="https://www.core-mediagroup.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                www.core-mediagroup.com
+              </a>
+
+              {/* <div className="footer-brand-contact">
+                <h4 className="footer-brand-contact-title">Contact Us</h4>
+                <a href="mailto:sudhir@core-mediagroup.com">sudhir@core-mediagroup.com</a>
+                <a href="mailto:sadanand.manda@core-mediagroup.com">
+                  sadanand.manda@core-mediagroup.com
+                </a>
+                <a href="mailto:contact@core-mediagroup.com">contact@core-mediagroup.com</a>
+                <a href="https://www.core-mediagroup.com/" target="_blank" rel="noopener noreferrer">
+                  www.core-mediagroup.com
+                </a>
+              </div> */}
             </div>
 
             {/* =========================================
@@ -116,9 +140,9 @@ export default function Footer() {
                 {/* <li>
                   <Link href="/partners/partner-2025">Partners</Link>
                 </li> */}
-                <li>
+                {/* <li>
                   <Link href="/process">Process</Link>
-                </li>
+                </li> */}
                 <li>
                   <Link href="/nominate">Nomination</Link>
                 </li>
@@ -154,9 +178,9 @@ export default function Footer() {
                 <li>
                   <Link href="/winners/winner-2026">Winners</Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link href="/speakers/speaker-2025">Speakers</Link>
-                </li>
+                </li> */}
               </ul>
             </div>
 
@@ -189,6 +213,38 @@ export default function Footer() {
                 </button>
               </form>
 
+              <div className="footer-partnership-contacts">
+                <h4 className="footer-partnership-contacts-title">
+                  For Partnership Opportunities Contact:
+                </h4>
+                <div className="footer-partnership-person">
+                  <strong className="footer-partnership-name">Sudhir Kamath</strong>
+                  <p className="footer-partnership-email">
+                    <strong>Email</strong> –{' '}
+                    <a
+                      href={getGmailComposeUrl('sudhir@core-mediagroup.com')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      sudhir@core-mediagroup.com
+                    </a>
+                  </p>
+                </div>
+                <div className="footer-partnership-person">
+                  <strong className="footer-partnership-name">Sadanand Manda</strong>
+                  <p className="footer-partnership-email">
+                    <strong>Email</strong> –{' '}
+                    <a
+                      href={getGmailComposeUrl('sadanand.manda@core-mediagroup.com')}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      sadanand.manda@core-mediagroup.com
+                    </a>
+                  </p>
+                </div>
+              </div>
+
               {/* =========================================
                   SUBSCRIBE TOAST
               ========================================= */}
@@ -216,12 +272,12 @@ export default function Footer() {
                   OFFICE
               ========================================= */}
 
-              <h2 className="footer-description1">Office Address</h2>
+              {/* <h2 className="footer-description1">Office Address</h2>
 
               <p className="footer-description">
                 Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio,
                 Andheri (East), Mumbai – 400072, INDIA
-              </p>
+              </p> */}
 
               {/*
               <label className="footer-checkbox">
@@ -243,7 +299,7 @@ export default function Footer() {
       {/* =========================================
           FOOTER BOTTOM
       ========================================= */}
-
+      <br />
       <div className="footer-bottom">
         <div className="footer-container footer-bottom-wrapper">
           {/* =========================================

@@ -350,6 +350,14 @@ export type WebsiteEvent = {
   [key: string]: unknown;
 };
 
+export function isLeaderNextEvent(event: WebsiteEvent): boolean {
+  const identity = `${event.title ?? ''} ${event.slug ?? ''}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ');
+
+  return /\bleader\s*next\b/.test(identity);
+}
+
 export function getWebsiteEventImage(event: WebsiteEvent): string {
   const image = [
     event.bannerImage?.medium,

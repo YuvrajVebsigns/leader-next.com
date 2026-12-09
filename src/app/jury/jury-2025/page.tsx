@@ -138,14 +138,26 @@ export default function Jury2025() {
   return (
     <main className="jury-page">
       <PageHeroCard
-        kicker="LeaderNext"
+        kicker="Jury Profile"
         title={pageTitle}
-        description="Meet the esteemed technology and business leaders guiding the LeaderNext selection process."
+        // description="Meet the esteemed technology and business leaders guiding the LeaderNext selection process."
       />
 
       <section className="jury-section">
         <div className="jury-container">
-          {loading && <p className="jury-message">Loading jury members...</p>}
+          {loading && (
+            <div
+              className="flex min-h-32 items-center justify-center"
+              role="status"
+              aria-label="Loading jury members"
+            >
+              <span
+                aria-hidden="true"
+                className="h-12 w-12 animate-spin rounded-full border-4 border-[#f1dada] border-t-[#8e0101]"
+              />
+              <span className="sr-only">Loading jury members...</span>
+            </div>
+          )}
 
           {!loading && error && <p className="jury-message error">{error}</p>}
 

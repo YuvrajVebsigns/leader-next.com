@@ -8,6 +8,7 @@ import EventCard from '@/components/EventCard';
 import {
   fetchWebsiteEvents,
   getWebsiteEventImage,
+  isLeaderNextEvent,
   type WebsiteEvent,
 } from '@/services/events.service';
 
@@ -15,6 +16,8 @@ export default function ProjectsSection() {
   // const [activeVideo, setActiveVideo] = useState<number | null>(null);
 
   const [events, setEvents] = useState<WebsiteEvent[] | null>(null);
+
+  const visibleEvents = events?.filter((event) => !isLeaderNextEvent(event)).slice(0, 2) ?? null;
 
   useEffect(() => {
     fetchWebsiteEvents()
@@ -63,7 +66,7 @@ export default function ProjectsSection() {
   // });
 
   return (
-    <section className="project-section">
+    <section className="project-section home-events-section">
       <div className="project-container">
         <div className="project-heading">
           {/* <h2 className="project-title">
@@ -85,11 +88,10 @@ export default function ProjectsSection() {
         <div className="event-grid">
           {events === null ? (
             <div className="events-loading">Loading events…</div>
-          ) : events.length === 0 ? (
+          ) : visibleEvents?.length === 0 ? (
             <div className="events-empty">No events available.</div>
           ) : (
-            // show only the first two events
-            events.slice(0, 2).map((item: WebsiteEvent, index: number) => {
+            visibleEvents?.map((item: WebsiteEvent, index: number) => {
               const title = String(
                 item.title ??
                   (item['name'] as unknown) ??

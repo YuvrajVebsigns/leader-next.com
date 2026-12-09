@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { fetchWebsitePages, type WebsitePageSummary } from '@/services/pages.service';
 
 const winnerLinks = [
   { label: 'Winner 2026', href: '/winners/winner-2026' },
@@ -25,11 +26,23 @@ const partnerLinks = [
   { label: 'Partners 2023', href: '/partners/Partner-2023' },
 ];
 
-const juryLinks = [
-  { label: 'Jury 2025', href: '/jury/jury-2025' },
-  { label: 'Jury 2024', href: '/jury/jury-2024' },
-  { label: 'Jury 2023', href: '/jury/jury-2023' },
-];
+function getJuryPageLinks(pages: WebsitePageSummary[]) {
+  return pages
+    .filter(
+      (page) =>
+        /^jury(?:-|$)/i.test(page.slug) &&
+        (!page.status || page.status.toUpperCase() === 'PUBLISHED'),
+    )
+    .map((page) => ({
+      label: page.title.trim() || page.slug,
+      href: `/jury/${encodeURIComponent(page.slug)}`,
+    }))
+    .sort((left, right) => {
+      const leftYear = Number(left.href.match(/(?:19|20)\d{2}$/)?.[0] ?? 0);
+      const rightYear = Number(right.href.match(/(?:19|20)\d{2}$/)?.[0] ?? 0);
+      return rightYear - leftYear || left.label.localeCompare(right.label);
+    });
+}
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -42,7 +55,7 @@ export default function Navbar() {
   const [speakersOpen, setSpeakersOpen] = useState(false);
   const [partnersOpen, setPartnersOpen] = useState(false);
   const [juryOpen, setJuryOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState('');
+  const [juryLinks, setJuryLinks] = useState<ReturnType<typeof getJuryPageLinks>>([]);
 
   const aboutCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const winnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,14 +150,26 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    const updateHash = () => {
-      setActiveHash(window.location.hash);
+    let isMounted = true;
+
+    async function loadJuryPages() {
+      try {
+        const pages = await fetchWebsitePages();
+        const links = getJuryPageLinks(pages);
+
+        if (isMounted) {
+          setJuryLinks(links);
+        }
+      } catch {
+        if (isMounted) setJuryLinks([]);
+      }
+    }
+
+    void loadJuryPages();
+
+    return () => {
+      isMounted = false;
     };
-
-    updateHash();
-    window.addEventListener('hashchange', updateHash);
-
-    return () => window.removeEventListener('hashchange', updateHash);
   }, []);
 
   useEffect(() => {
@@ -192,13 +217,13 @@ export default function Navbar() {
         </Link>
 
         <nav className={`navbar-menu ${mobileOpen ? 'open' : ''}`}>
-          <Link
+          {/* <Link
             href="/"
             className={`nav-link ${pathname === '/' && activeHash === '' ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Home
-          </Link>
+          </Link> */}
 
           {/* =================================================
               ABOUT US
@@ -246,14 +271,6 @@ export default function Navbar() {
               </div>
             )}
           </div>
-
-          {/* <Link
-            href="/register"
-            className={`nav-link ${pathname === '/register' ? 'active' : ''}`}
-            onClick={closeAllMenus}
-          >
-            Registration
-          </Link> */}
 
           <Link
             href="/process"
@@ -428,43 +445,52 @@ export default function Navbar() {
               </div>
             )}
           </div>
-          <div
-            className={`nav-dropdown ${juryOpen ? 'open' : ''}`}
-            onMouseEnter={openJury}
-            onMouseLeave={closeJury}
-          >
-            <button
-              type="button"
-              className={`nav-link ${isJuryPage ? 'active' : ''}`}
-              aria-expanded={juryOpen}
-              onClick={() => setJuryOpen((open) => !open)}
+          {juryLinks.length > 0 ? (
+            <div
+              className={`nav-dropdown ${juryOpen ? 'open' : ''}`}
+              onMouseEnter={openJury}
+              onMouseLeave={closeJury}
             >
-              Jury <ChevronDown size={16} />
-            </button>
+              <button
+                type="button"
+                className={`nav-link ${isJuryPage ? 'active' : ''}`}
+                aria-expanded={juryOpen}
+                onClick={() => setJuryOpen((open) => !open)}
+              >
+                Jury <ChevronDown size={16} />
+              </button>
 
-            {juryOpen && (
-              <div className="mega-panel" onMouseEnter={openJury} onMouseLeave={closeJury}>
-                <div className="mega-inner">
-                  <div className="mega-column">
-                    <ul>
-                      {juryLinks.map((juryItem) => (
-                        <li key={juryItem.href}>
-                          <Link
-                            href={juryItem.href}
-                            className={`mega-item ${pathname === juryItem.href ? 'active' : ''}`}
-                            onClick={closeAllMenus}
-                          >
-                            <span className="mega-icon" aria-hidden />
-                            <span>{juryItem.label}</span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
+              {juryOpen && (
+                <div className="mega-panel" onMouseEnter={openJury} onMouseLeave={closeJury}>
+                  <div className="mega-inner">
+                    <div className="mega-column">
+                      <ul>
+                        {juryLinks.map((juryItem) => (
+                          <li key={juryItem.href}>
+                            <Link
+                              href={juryItem.href}
+                              className={`mega-item ${pathname === juryItem.href ? 'active' : ''}`}
+                              onClick={closeAllMenus}
+                            >
+                              <span className="mega-icon" aria-hidden />
+                              <span>{juryItem.label}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
+          ) : null}
+          <Link
+            href="/register"
+            className={`nav-link ${pathname === '/register' ? 'active' : ''}`}
+            onClick={closeAllMenus}
+          >
+            Registration
+          </Link>
           <Link
             href="/nominate"
             className={`nav-link ${pathname === '/nominate' ? 'active' : ''}`}

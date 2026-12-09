@@ -830,7 +830,7 @@ export default function ContactSection() {
                     I'M HUMAN BUTTON
                 ================================================== */}
 
-                {captchaStatus !== 'verified' && (
+                {captchaStatus !== 'verified' && captchaStatus !== 'error' && (
                   <button
                     type="button"
                     className="captcha-verify-button"
@@ -860,13 +860,13 @@ export default function ContactSection() {
                     REFRESH BUTTON
                 ================================================== */}
 
-                {captchaStatus === 'verified' && (
+                {captchaStatus === 'error' && (
                   <button
                     type="button"
                     className="captcha-refresh-icon-button"
                     onClick={resetTurnstile}
                     disabled={isRefreshingCaptcha || isSubmitting}
-                    aria-label="Refresh CAPTCHA"
+                    aria-label="Retry CAPTCHA verification"
                   >
                     <RefreshCw size={18} className={isRefreshingCaptcha ? 'captcha-spin' : ''} />
                   </button>

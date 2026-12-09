@@ -453,7 +453,10 @@ export default function EventDetailsPage() {
               {/* <Link href="/register" className="talk-btn">
                 Registration
               </Link> */}
-              <Link href="/register" className="talk-btn">
+              <Link
+                href={`/register?event=${encodeURIComponent(event?.id || slug)}`}
+                className="talk-btn"
+              >
                 <span>Registration</span>
 
                 <div className="talk-btn-icon">

@@ -165,7 +165,7 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
       <main className="winners-detail-page">
         <section className="winners-detail-card">
           <p className="winners-kicker">Loading speaker...</p>
-          <p>Fetching page data for {slug}.</p>
+          {/* <p>Fetching page data for {slug}.</p> */}
         </section>
       </main>
     );
@@ -217,7 +217,7 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
       ===================================== */}
 
       <section className="winners-detail-card">
-        <p className="winners-kicker">Speaker Profile</p>
+        <p className="winners-kicker">Speakers Profile</p>
 
         <h1>{page.title}</h1>
 

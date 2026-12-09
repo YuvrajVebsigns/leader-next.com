@@ -198,6 +198,7 @@ import EventCard from '@/components/EventCard';
 import {
   fetchWebsiteEvents,
   getWebsiteEventImage,
+  isLeaderNextEvent,
   type WebsiteEvent,
 } from '@/services/events.service';
 
@@ -251,9 +252,10 @@ export default function EventsPage() {
   const [selectedFormat, setSelectedFormat] = useState<EventFormatFilter>('all');
 
   const filteredEvents =
-    events?.filter(
-      (event) => selectedFormat === 'all' || getEventFormat(event) === selectedFormat,
-    ) ?? null;
+    events
+      ?.filter((event) => !isLeaderNextEvent(event))
+      .filter((event) => selectedFormat === 'all' || getEventFormat(event) === selectedFormat) ??
+    null;
 
   useEffect(() => {
     fetchWebsiteEvents()
@@ -335,8 +337,6 @@ export default function EventsPage() {
           <div className="event-grid" aria-live="polite">
             {events === null ? (
               <div className="events-loading">Loading events…</div>
-            ) : events.length === 0 ? (
-              <NoEventsEmptyState />
             ) : filteredEvents?.length === 0 ? (
               <NoEventsEmptyState />
             ) : (
