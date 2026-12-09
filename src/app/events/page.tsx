@@ -193,7 +193,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import EventCard from '@/components/EventCard';
 import {
   fetchWebsiteEvents,
@@ -233,12 +233,19 @@ function getEventFormat(event: WebsiteEvent): 'online' | 'offline' | null {
   return format === 'online' || format === 'offline' ? format : null;
 }
 
-function NoEventsEmptyState() {
+function NoEventsEmptyState({ format }: { format: EventFormatFilter }) {
+  const emptyStateImage =
+    format === 'online'
+      ? { src: '/assets/event/Online-Events.png', alt: 'No online events' }
+      : format === 'offline'
+        ? { src: '/assets/event/Offline-Events.png', alt: 'No offline events' }
+        : { src: '/noevents img.webp', alt: 'No events just yet' };
+
   return (
     <div className="events-empty">
       <Image
-        src="/noevents img.webp"
-        alt="No events just yet"
+        src={emptyStateImage.src}
+        alt={emptyStateImage.alt}
         width={1024}
         height={1024}
         className="events-empty-image"
@@ -250,6 +257,15 @@ function NoEventsEmptyState() {
 export default function EventsPage() {
   const [events, setEvents] = useState<WebsiteEvent[] | null>(null);
   const [selectedFormat, setSelectedFormat] = useState<EventFormatFilter>('all');
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }, []);
 
   const filteredEvents =
     events
@@ -283,10 +299,10 @@ export default function EventsPage() {
 
   return (
     <>
-      <section className="blog-hero">
+      <section className="blog-hero blog-listing-hero">
         <div className="blog-hero-media" ref={heroMediaRef}>
           <Image
-            src="/assets/blogs/blog-1.webp"
+            src="/assets/event/event-banner.png"
             alt="Events"
             fill
             priority
@@ -294,12 +310,10 @@ export default function EventsPage() {
           />
         </div>
 
-        <div className="blog-hero-overlay" />
-
         <div className="blog-hero-content" ref={heroContentRef}>
-          <h1>Event Calendar</h1>
+          {/* <h1>Event Calendar</h1> */}
 
-          <div className="blog-breadcrumb">
+          <div className="blog-breadcrumb events-breadcrumb">
             <Link href="/" className="blog-breadcrumb-home">
               <Image
                 src="/assets/home/home.png" // Replace with your image path
@@ -336,9 +350,11 @@ export default function EventsPage() {
 
           <div className="event-grid" aria-live="polite">
             {events === null ? (
-              <div className="events-loading">Loading events…</div>
+              <div className="events-loading" role="status" aria-label="Loading events">
+                <span className="events-loading-spinner" aria-hidden="true" />
+              </div>
             ) : filteredEvents?.length === 0 ? (
-              <NoEventsEmptyState />
+              <NoEventsEmptyState format={selectedFormat} />
             ) : (
               filteredEvents?.map((item) => {
                 const title = getEventTitle(item);

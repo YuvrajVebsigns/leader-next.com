@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { fetchWebsitePageBySlug, WebsitePage } from '@/services/pages.service';
+import PageLoader from '@/components/PageLoader';
 
 type WinnerDetailClientProps = {
   slug: string;
@@ -83,7 +84,7 @@ function WinnerCard({
 
         <p className="winner-profile-category">{role}</p>
 
-        {quote ? <p className="winner-profile-company">&quot;{quote}&quot;</p> : null}
+        {quote ? <p className="winner-profile-company">{quote}</p> : null}
       </div>
     </article>
   );
@@ -146,9 +147,7 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
     return (
       <main className="winners-detail-page">
         <section className="winners-detail-card">
-          <p className="winners-kicker">Loading winner...</p>
-
-          {/* <p>Fetching page data for {slug}.</p> */}
+          <PageLoader label="Loading winner" />
         </section>
       </main>
     );

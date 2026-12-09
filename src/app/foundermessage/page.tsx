@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
@@ -16,7 +16,15 @@ export default function FoundersMessage() {
     <section ref={sectionRef} className="founder-message-section founder-message-detail">
       <div className="founder-message-container">
         <div className="founder-content">
-          <h1 className="founder-eyebrow">Founder’s Message</h1>
+          <div className="founder-detail-header">
+            <h1 className="founder-eyebrow">Founder’s Message</h1>
+            <Link href="/" className="backbutton" aria-label="Back to Home">
+              <div className="backbutton-icon" aria-hidden="true">
+                <ArrowUpLeft size={18} />
+              </div>
+              <span>Back</span>
+            </Link>
+          </div>
 
           {/* <h2 className="founder-title">
             Building connections in a <span>digital world.</span>

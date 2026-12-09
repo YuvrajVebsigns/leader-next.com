@@ -256,7 +256,7 @@ export default function BlogsSection() {
         </div>
 
         <div className="blogs-more">
-          <Link href="/blog" className="blogs-more-btn">
+          <Link href="/blog" className="blogs-more-btn" scroll={false}>
             <span>More Blogs </span>
 
             <span className="blogs-more-icon">

@@ -1,7 +1,29 @@
 .container {
   position: relative;
   width: 100%;
+  min-width: 0;
   z-index: 1;
+}
+
+.countryCode {
+  z-index: 20;
+}
+
+.countryCode .trigger {
+  height: 48px;
+  padding: 0 16px;
+  border: 2px solid #ddd;
+  border-radius: 999px;
+  font-size: 15px;
+}
+
+.countryCode .menu {
+  max-width: calc(100vw - 24px);
+}
+
+.countryCode .option {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .trigger {
@@ -72,6 +94,25 @@
   background: #fff;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
   overscroll-behavior: contain;
+}
+
+.menuAbove {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.contactService .trigger {
+  height: 46px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #f2ecec;
+  font-size: 14px;
+}
+
+.contactService .trigger:focus-visible,
+.contactService .trigger.open {
+  background: #fff;
 }
 
 .option {

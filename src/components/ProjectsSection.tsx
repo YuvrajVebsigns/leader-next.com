@@ -77,7 +77,7 @@ export default function ProjectsSection() {
         <div className="project-top-bar">
           <h6 className="project-subtitle">⬢ Custom Events</h6>
 
-          <Link href="/events" className="talk-btn">
+          <Link href="/events" className="talk-btn" scroll={false}>
             <span>More Events</span>
             <div className="talk-btn-icon">
               <ArrowUpRight size={18} />
@@ -87,7 +87,9 @@ export default function ProjectsSection() {
 
         <div className="event-grid">
           {events === null ? (
-            <div className="events-loading">Loading events…</div>
+            <div className="events-loading" role="status" aria-label="Loading events">
+              <span className="events-loading-spinner" aria-hidden="true" />
+            </div>
           ) : visibleEvents?.length === 0 ? (
             <div className="events-empty">No events available.</div>
           ) : (

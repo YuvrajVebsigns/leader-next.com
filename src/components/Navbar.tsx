@@ -56,6 +56,7 @@ export default function Navbar() {
   const [partnersOpen, setPartnersOpen] = useState(false);
   const [juryOpen, setJuryOpen] = useState(false);
   const [juryLinks, setJuryLinks] = useState<ReturnType<typeof getJuryPageLinks>>([]);
+  const navbarRef = useRef<HTMLElement>(null);
 
   const aboutCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const winnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -192,8 +193,33 @@ export default function Navbar() {
     };
   }, [lastScrollY]);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleOutsidePointerDown = (event: PointerEvent) => {
+      if (
+        !window.matchMedia('(max-width: 992px)').matches ||
+        !(event.target instanceof Node) ||
+        navbarRef.current?.contains(event.target)
+      ) {
+        return;
+      }
+
+      setMobileOpen(false);
+      setAboutOpen(false);
+      setWinnersOpen(false);
+      setSpeakersOpen(false);
+      setPartnersOpen(false);
+      setJuryOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handleOutsidePointerDown);
+    return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
+  }, [mobileOpen]);
+
   return (
     <header
+      ref={navbarRef}
       className={`navbar ${isHidden ? 'navbar-hide' : ''} ${mobileOpen ? 'mobile-open' : ''}`}
     >
       <div className="navbar-container">

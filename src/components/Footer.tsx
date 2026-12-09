@@ -8,9 +8,9 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/
 
 import { subscribeWebsiteEmail } from '@/services/subscribes.service';
 
-function getGmailComposeUrl(email: string) {
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
-}
+// function getGmailComposeUrl(email: string) {
+//   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+// }
 
 export default function Footer() {
   const [subscribeEmail, setSubscribeEmail] = useState('');
@@ -85,20 +85,25 @@ export default function Footer() {
             ========================================= */}
 
             <div className="footer-widget footer-brand">
-              <h4 className="footer-brand-produced-title">PRODUCED BY</h4>
-              <div className="footer-logo">
+              {/* <h4 className="footer-brand-produced-title">PRODUCED BY</h4> */}
+              <Link
+                href="/"
+                className="footer-logo"
+                aria-label="Leader Next - go to top"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
                 <Image
-                  src="/assets/logo/corelogo.png"
-                  alt="Core Media"
+                  src="/assets/logo/leader-next-logo.png"
+                  alt="Leader Next"
                   width={230}
                   height={90}
                   priority
                 />
-              </div>
+              </Link>
 
               <br />
               <br />
-              <p className="footer-brand-site-prompt">To know more visit</p>
+              {/* <p className="footer-brand-site-prompt">To know more visit</p>
               <a
                 className="footer-brand-site-link"
                 href="https://www.core-mediagroup.com/"
@@ -106,7 +111,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
               >
                 www.core-mediagroup.com
-              </a>
+              </a> */}
 
               {/* <div className="footer-brand-contact">
                 <h4 className="footer-brand-contact-title">Contact Us</h4>
@@ -213,7 +218,7 @@ export default function Footer() {
                 </button>
               </form>
 
-              <div className="footer-partnership-contacts">
+              {/* <div className="footer-partnership-contacts">
                 <h4 className="footer-partnership-contacts-title">
                   For Partnership Opportunities Contact:
                 </h4>
@@ -243,7 +248,7 @@ export default function Footer() {
                     </a>
                   </p>
                 </div>
-              </div>
+              </div> */}
 
               {/* =========================================
                   SUBSCRIBE TOAST
@@ -271,8 +276,8 @@ export default function Footer() {
               {/* =========================================
                   OFFICE
               ========================================= */}
-
-              {/* <h2 className="footer-description1">Office Address</h2>
+              {/* 
+              <h2 className="footer-description1">Office Address</h2>
 
               <p className="footer-description">
                 Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio,

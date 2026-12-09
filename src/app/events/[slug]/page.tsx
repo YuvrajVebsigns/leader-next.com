@@ -10,6 +10,7 @@ import { FaFacebookF, FaInstagram, FaLink, FaWhatsapp, FaXTwitter } from 'react-
 import ClientErrorBoundary from '@/components/ClientErrorBoundary';
 import EventDetailsAnimated from '@/components/EventDetailsAnimated';
 import EventSponsorsSection from '@/components/EventSponsorsSection';
+import PageLoader from '@/components/PageLoader';
 import shareStyles from '@/components/ShareFeedback.module.css';
 import { resolveEventSponsors } from '@/lib/event-sponsors';
 import {
@@ -229,7 +230,9 @@ export default function EventDetailsPage() {
   if (isLoading) {
     return (
       <main className="event-details-page">
-        <p style={{ padding: '80px 20px', textAlign: 'center' }}>Loading event...</p>
+        <div className="py-20">
+          <PageLoader label="Loading event" />
+        </div>
       </main>
     );
   }

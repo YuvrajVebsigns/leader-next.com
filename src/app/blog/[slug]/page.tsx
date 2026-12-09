@@ -9,6 +9,7 @@ import { FaFacebookF, FaInstagram, FaLink, FaWhatsapp, FaXTwitter } from 'react-
 import useScrollAnimation from '../../../hooks/useScrollAnimation';
 import BlogCommentsPanel from '@/components/BlogCommentsPanel';
 import AuthorCard from '@/components/AuthorCard';
+import PageLoader from '@/components/PageLoader';
 import { createBlogAuthorSlug } from '@/lib/blog-author';
 import {
   getWebsiteBlogImage,
@@ -293,7 +294,9 @@ export default function BlogDetailsPage() {
   if (isLoading) {
     return (
       <main className="blog-detail-page">
-        <p style={{ padding: '80px 20px', textAlign: 'center' }}>Loading blog...</p>
+        <div className="py-20">
+          <PageLoader label="Loading blog" />
+        </div>
       </main>
     );
   }

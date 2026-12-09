@@ -14,6 +14,7 @@ import { useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
 import styles from './AuthorArchive.module.css';
+import PageLoader from '@/components/PageLoader';
 
 function getAuthorName(blog: WebsiteBlogItem): string {
   return blog.author?.name?.trim() || blog.author?.fullName?.trim() || '';
@@ -247,7 +248,11 @@ export default function AuthorArchivePage() {
         </div>
 
         <div className={styles.grid}>
-          {isLoading ? <p className={styles.status}>Loading posts...</p> : null}
+          {isLoading ? (
+            <div className={styles.status}>
+              <PageLoader label="Loading posts" />
+            </div>
+          ) : null}
           {!isLoading && error ? <p className={styles.status}>{error}</p> : null}
           {!isLoading && !error && filteredBlogs.length === 0 ? (
             <p className={styles.status}>No posts found for this author.</p>

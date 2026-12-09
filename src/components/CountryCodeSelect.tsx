@@ -1,8 +1,10 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import en from 'react-phone-number-input/locale/en.json';
 import { getCountries, getCountryCallingCode, type Country } from 'react-phone-number-input';
+import CustomDropdown from '@/components/CustomDropdown';
+import styles from './CustomDropdown.module.css';
 
 type CountryCodeSelectProps = {
   value: Country | undefined;
@@ -26,6 +28,8 @@ export default function CountryCodeSelect({
   disabled,
   id,
 }: CountryCodeSelectProps) {
+  const generatedId = useId();
+  const dropdownId = id ?? generatedId;
   const options = useMemo(
     () =>
       getCountries()
@@ -48,24 +52,17 @@ export default function CountryCodeSelect({
   );
 
   return (
-    <select
-      id={id}
-      className="registration-country-select"
+    <CustomDropdown
+      id={dropdownId}
+      ariaLabel="Select country code"
+      className={styles.countryCode}
       value={value ?? ''}
+      options={options.map(({ country, label }) => ({ value: country, label }))}
+      placeholder="Select country code"
       disabled={disabled}
-      onChange={(e) => {
-        const next = e.target.value as Country;
-        onChange(next || undefined);
-      }}
-    >
-      <option value="" disabled>
-        Select country code
-      </option>
-      {options.map(({ country, label }: { country: Country; label: string }) => (
-        <option key={country} value={country}>
-          {label}
-        </option>
-      ))}
-    </select>
+      onChange={(nextCountry) =>
+        onChange(options.find(({ country }) => country === nextCountry)?.country)
+      }
+    />
   );
 }

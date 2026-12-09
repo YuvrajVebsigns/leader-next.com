@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import styles from './CustomDropdown.module.css';
 
@@ -15,6 +15,7 @@ type CustomDropdownProps = {
   value: string;
   options: CustomDropdownOption[];
   placeholder: string;
+  className?: string;
   disabled?: boolean;
   onChange: (value: string) => void;
 };
@@ -25,11 +26,14 @@ export default function CustomDropdown({
   value,
   options,
   placeholder,
+  className,
   disabled = false,
   onChange,
 }: CustomDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isMenuAbove, setIsMenuAbove] = useState(false);
+  const [menuMaxHeight, setMenuMaxHeight] = useState(300);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -49,6 +53,35 @@ export default function CustomDropdown({
     return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
   }, [isOpen]);
 
+  useLayoutEffect(() => {
+    if (!isOpen) return;
+
+    const updateMenuPosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+
+      const bounds = trigger.getBoundingClientRect();
+      const preferredMaxHeight = window.innerWidth <= 640 ? 240 : 300;
+      const estimatedMenuHeight = Math.min(options.length * 50 + 8, preferredMaxHeight);
+      const spaceBelow = Math.max(0, window.innerHeight - bounds.bottom - 8);
+      const spaceAbove = Math.max(0, bounds.top - 8);
+      const shouldOpenAbove = spaceBelow < estimatedMenuHeight && spaceAbove > spaceBelow;
+      const availableHeight = shouldOpenAbove ? spaceAbove : spaceBelow;
+
+      setIsMenuAbove(shouldOpenAbove);
+      setMenuMaxHeight(Math.min(availableHeight, preferredMaxHeight));
+    };
+
+    updateMenuPosition();
+    window.addEventListener('resize', updateMenuPosition);
+    window.addEventListener('scroll', updateMenuPosition, true);
+
+    return () => {
+      window.removeEventListener('resize', updateMenuPosition);
+      window.removeEventListener('scroll', updateMenuPosition, true);
+    };
+  }, [isOpen, options.length]);
+
   useEffect(() => {
     if (isOpen) {
       optionRefs.current[activeIndex]?.focus();
@@ -67,7 +100,7 @@ export default function CustomDropdown({
   };
 
   return (
-    <div className={styles.container} ref={containerRef}>
+    <div className={`${styles.container} ${className ?? ''}`} ref={containerRef}>
       <button
         ref={triggerRef}
         id={id}
@@ -95,7 +128,8 @@ export default function CustomDropdown({
       {isOpen && (
         <div
           id={menuId}
-          className={styles.menu}
+          className={`${styles.menu} ${isMenuAbove ? styles.menuAbove : ''}`}
+          style={{ maxHeight: `${menuMaxHeight}px` }}
           role="listbox"
           aria-label={ariaLabel}
           aria-activedescendant={`${menuId}-option-${activeIndex}`}

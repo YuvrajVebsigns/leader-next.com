@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { ArrowUpRight, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { submitWebsiteContact } from '@/services/contacts.service';
+import CustomDropdown from '@/components/CustomDropdown';
 
 const SERVICE_OPTIONS = [
   'Business Strategy',
@@ -741,22 +742,15 @@ export default function ContactSection() {
 
               {/* SERVICE */}
 
-              <select
-                name="service"
-                required
+              <CustomDropdown
+                id="contact-service"
+                ariaLabel="Select a Service"
                 value={service}
-                onChange={(event) => setService(event.target.value)}
-              >
-                <option value="" disabled>
-                  Select a Service *
-                </option>
-
-                {SERVICE_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+                placeholder="Select a Service *"
+                className="contactService"
+                options={SERVICE_OPTIONS.map((option) => ({ value: option, label: option }))}
+                onChange={setService}
+              />
             </div>
 
             {/* =================================================
@@ -817,7 +811,7 @@ export default function ContactSection() {
                     {captchaStatus === 'verified'
                       ? 'You can now submit the form.'
                       : captchaStatus === 'verifying'
-                        ? 'Please wait while we verify your request.'
+                        ? null
                         : captchaStatus === 'error'
                           ? 'Please try again.'
                           : !isFormComplete
@@ -848,11 +842,18 @@ export default function ContactSection() {
                         : 'Verify you are human'
                     }
                   >
-                    {captchaStatus === 'loading'
-                      ? 'Loading...'
-                      : captchaStatus === 'verifying'
-                        ? 'Verifying...'
-                        : 'I’m human'}
+                    {captchaStatus === 'loading' || captchaStatus === 'verifying' ? (
+                      <span
+                        className="captcha-button-spinner"
+                        aria-label={
+                          captchaStatus === 'loading' ? 'Loading verification' : 'Verifying request'
+                        }
+                        role="status"
+                        aria-hidden="false"
+                      />
+                    ) : (
+                      'I’m human'
+                    )}
                   </button>
                 )}
 

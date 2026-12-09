@@ -318,6 +318,32 @@
   line-height: 1.5;
 }
 
+.loadingMessage {
+  display: flex;
+  justify-content: center;
+  min-height: 32px;
+}
+
+.loadingSpinner,
+.loadingSpinner::after {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.loadingSpinner {
+  display: block;
+  border: 3px solid rgba(142, 1, 1, 0.18);
+  border-top-color: #8e0101;
+  animation: author-card-spin 0.75s linear infinite;
+}
+
+@keyframes author-card-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .allPosts {
   display: flex;
   width: min(100%, 180px);

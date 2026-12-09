@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { getLinkedInProfileUrl, removeLinkedInUrls } from '@/lib/social-links';
 import { fetchWebsitePageBySlug, WebsitePage } from '@/services/pages.service';
+import PageLoader from '@/components/PageLoader';
 
 type SpeakerDetailClientProps = {
   slug: string;
@@ -164,8 +165,7 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
     return (
       <main className="winners-detail-page">
         <section className="winners-detail-card">
-          <p className="winners-kicker">Loading speaker...</p>
-          {/* <p>Fetching page data for {slug}.</p> */}
+          <PageLoader label="Loading speaker" />
         </section>
       </main>
     );
@@ -303,11 +303,11 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
                       <h3>{speakerName}</h3>
 
                       <p className="winner-profile-category">
-                        {speakerRole ? `Company: ${speakerRole}` : 'Company info unavailable'}
+                        {speakerRole ? ` ${speakerRole}` : 'Company info unavailable'}
                       </p>
 
                       {speakerQuote ? (
-                        <p className="winner-profile-company">&quot;{speakerQuote}&quot;</p>
+                        <p className="winner-profile-company">{speakerQuote}</p>
                       ) : null}
 
                       {linkedInUrl ? (

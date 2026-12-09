@@ -3,9 +3,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronRight, ChevronLeft, Heart, MessageCircle } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import BlogCard from '@/components/BlogCard';
+import PageLoader from '@/components/PageLoader';
 import {
   getWebsiteBlogImage,
   fetchWebsiteBlogs,
@@ -187,6 +188,15 @@ export default function BlogPage() {
   const CLIENT_PAGINATION_THRESHOLD = 200;
   const [totalPages, setTotalPages] = useState<number>(1);
 
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const previousScrollBehavior = root.style.scrollBehavior;
+
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousScrollBehavior;
+  }, []);
+
   const heroMediaRef = useScrollAnimation<HTMLDivElement>({
     animationClass: 'animate-fade-in-right',
     initialTransform: 'translateX(40px)',
@@ -329,7 +339,7 @@ export default function BlogPage() {
           <br />
           <br />
 
-          {isLoading ? <p>Loading blogs...</p> : null}
+          {isLoading ? <PageLoader label="Loading blogs" /> : null}
 
           {!isLoading && error ? <p>{error}</p> : null}
 

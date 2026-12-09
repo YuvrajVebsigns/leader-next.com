@@ -99,7 +99,9 @@ export default function AuthorCard({
         </h3>
 
         {isLoadingArticles ? (
-          <p className={styles.emptyMessage}>Loading articles…</p>
+          <div className={styles.loadingMessage} role="status" aria-label="Loading articles">
+            <span className={styles.loadingSpinner} aria-hidden="true" />
+          </div>
         ) : articles.length > 0 ? (
           <ul className={styles.articleList}>
             {articles.map((article) => (

@@ -44,22 +44,9 @@ export default function Preloader() {
             </div>
             <div className="tj-preloader-ball-shadow"></div>
           </div>
-          {/* <div id="tj-weave-anim" className="tj-preloader-text">
-            Loading...
-          </div> */}
-
-          <div id="tj-weave-anim" className="tj-preloader-text">
-            {'Loading...'.split('').map((letter, index) => (
-              <span
-                key={index}
-                style={{
-                  animationDelay: `${index * 0.08}s`,
-                }}
-              >
-                {letter}
-              </span>
-            ))}
-          </div>
+          <span className="sr-only" role="status">
+            Loading page
+          </span>
         </div>
       </div>
       <div className="tj-preloader-overlay"></div>
