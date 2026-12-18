@@ -29,6 +29,7 @@ async function proxyRequest(request: NextRequest) {
     method: request.method,
     headers,
     redirect: 'manual',
+    cache: 'no-store',
   };
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -37,6 +38,7 @@ async function proxyRequest(request: NextRequest) {
 
   const response = await fetch(upstreamUrl, init);
   const responseHeaders = new Headers(response.headers);
+  responseHeaders.set('cache-control', 'no-store, max-age=0');
   responseHeaders.delete('content-encoding');
   responseHeaders.delete('content-length');
   responseHeaders.delete('transfer-encoding');

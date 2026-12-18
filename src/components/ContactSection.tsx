@@ -1,10 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, RefreshCw, ShieldCheck } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { submitWebsiteContact } from '@/services/contacts.service';
 import CustomDropdown from '@/components/CustomDropdown';
+import CloudflareCaptcha from '@/components/CloudflareCaptcha';
 
 const SERVICE_OPTIONS = [
   'Business Strategy',
@@ -13,37 +14,6 @@ const SERVICE_OPTIONS = [
   'Brand Recognition',
   'Video Content',
 ];
-
-const TURNSTILE_SCRIPT_SRC =
-  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-
-declare global {
-  interface Window {
-    turnstile?: {
-      render: (
-        element: HTMLElement,
-        options: {
-          sitekey: string;
-          theme?: 'light' | 'dark' | 'auto';
-          size?: 'normal' | 'compact' | 'flexible';
-          execution?: 'render' | 'execute';
-          callback?: (token: string) => void;
-          'expired-callback'?: () => void;
-          'error-callback'?: (errorCode?: string) => void;
-          'timeout-callback'?: () => void;
-        },
-      ) => string;
-
-      execute: (widgetId?: string) => void;
-
-      reset: (widgetId?: string) => void;
-
-      remove: (widgetId?: string) => void;
-    };
-  }
-}
-
-type CaptchaStatus = 'loading' | 'ready' | 'verifying' | 'verified' | 'error';
 
 export default function ContactSection() {
   /* =========================================================
@@ -56,21 +26,8 @@ export default function ContactSection() {
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
 
-  /* =========================================================
-     CLOUDFLARE TURNSTILE STATE
-  ========================================================= */
-
   const [captchaToken, setCaptchaToken] = useState('');
-
-  const [captchaStatus, setCaptchaStatus] = useState<CaptchaStatus>('loading');
-
-  const [isRefreshingCaptcha, setIsRefreshingCaptcha] = useState(false);
-
-  const turnstileContainerRef = useRef<HTMLDivElement | null>(null);
-
-  const turnstileWidgetIdRef = useRef<string | null>(null);
-
-  const captchaAttemptedRef = useRef(false);
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
 
   /* =========================================================
      UI STATE
@@ -88,9 +45,6 @@ export default function ContactSection() {
 
   /* =========================================================
      FORM COMPLETION CHECK
-     
-     CAPTCHA "I'm human" button will only become enabled
-     after all required fields contain a value.
   ========================================================= */
 
   const isFormComplete =
@@ -99,234 +53,6 @@ export default function ContactSection() {
     phone.trim().length > 0 &&
     service.trim().length > 0 &&
     message.trim().length > 0;
-
-  /* =========================================================
-     LOAD CLOUDFLARE TURNSTILE
-  ========================================================= */
-
-  useEffect(() => {
-    if (!turnstileSiteKey) {
-      setCaptchaStatus('error');
-
-      return;
-    }
-
-    let cancelled = false;
-
-    const initializeTurnstile = () => {
-      if (cancelled) {
-        return;
-      }
-
-      if (!window.turnstile) {
-        setCaptchaStatus('error');
-
-        return;
-      }
-
-      if (!turnstileContainerRef.current) {
-        setCaptchaStatus('error');
-
-        return;
-      }
-
-      /*
-       * Prevent duplicate Turnstile widgets.
-       */
-      if (turnstileWidgetIdRef.current) {
-        return;
-      }
-
-      try {
-        const widgetId = window.turnstile.render(turnstileContainerRef.current, {
-          /*
-           * PUBLIC CLOUDFLARE SITE KEY
-           */
-          sitekey: turnstileSiteKey,
-
-          /*
-           * Verification starts only when execute()
-           * is called.
-           */
-          execution: 'execute',
-
-          theme: 'light',
-
-          /*
-           * Cloudflare verification successful.
-           */
-          callback: (token: string) => {
-            if (cancelled) {
-              return;
-            }
-
-            setCaptchaToken(token);
-
-            setCaptchaStatus('verified');
-
-            setIsRefreshingCaptcha(false);
-            captchaAttemptedRef.current = false;
-
-            /*
-             * Clear old CAPTCHA-related messages.
-             */
-            setPopupMessage(null);
-          },
-
-          /*
-           * Token expired.
-           */
-          'expired-callback': () => {
-            if (cancelled) {
-              return;
-            }
-
-            setCaptchaToken('');
-
-            setCaptchaStatus('ready');
-
-            setIsRefreshingCaptcha(false);
-
-            if (captchaAttemptedRef.current) {
-              setPopupMessage('CAPTCHA verification expired. Please verify again.');
-              captchaAttemptedRef.current = false;
-            }
-          },
-
-          /*
-           * Turnstile error.
-           */
-          'error-callback': (errorCode) => {
-            if (cancelled) {
-              return;
-            }
-
-            setCaptchaToken('');
-
-            setCaptchaStatus('error');
-
-            setIsRefreshingCaptcha(false);
-
-            if (captchaAttemptedRef.current) {
-              if (errorCode === '110200') {
-                setPopupMessage(
-                  'CAPTCHA domain is not authorized in Cloudflare. Please add this website hostname to Turnstile Hostname Management.',
-                );
-              } else {
-                setPopupMessage('CAPTCHA verification failed. Please try again.');
-              }
-
-              captchaAttemptedRef.current = false;
-            }
-          },
-
-          /*
-           * Verification timeout.
-           */
-          'timeout-callback': () => {
-            if (cancelled) {
-              return;
-            }
-
-            setCaptchaToken('');
-
-            setCaptchaStatus('ready');
-
-            setIsRefreshingCaptcha(false);
-
-            if (captchaAttemptedRef.current) {
-              setPopupMessage('CAPTCHA verification timed out. Please try again.');
-              captchaAttemptedRef.current = false;
-            }
-          },
-        });
-
-        if (cancelled) {
-          try {
-            window.turnstile.remove(widgetId);
-          } catch {
-            // Ignore cleanup error.
-          }
-
-          return;
-        }
-
-        turnstileWidgetIdRef.current = widgetId;
-
-        setCaptchaStatus('ready');
-      } catch {
-        setCaptchaStatus('error');
-      }
-    };
-
-    /*
-     * Check whether Turnstile script already exists.
-     */
-    const existingScript = document.querySelector('script[data-cloudflare-turnstile="true"]');
-
-    if (existingScript) {
-      if (window.turnstile) {
-        initializeTurnstile();
-      } else {
-        existingScript.addEventListener('load', initializeTurnstile);
-      }
-
-      return () => {
-        cancelled = true;
-
-        existingScript.removeEventListener('load', initializeTurnstile);
-      };
-    }
-
-    /*
-     * Create Cloudflare Turnstile script.
-     */
-    const script = document.createElement('script');
-
-    script.src = TURNSTILE_SCRIPT_SRC;
-
-    script.async = true;
-
-    script.defer = true;
-
-    script.setAttribute('data-cloudflare-turnstile', 'true');
-
-    script.addEventListener('load', initializeTurnstile);
-
-    script.addEventListener('error', () => {
-      if (cancelled) {
-        return;
-      }
-
-      setCaptchaStatus('error');
-    });
-
-    document.head.appendChild(script);
-
-    return () => {
-      cancelled = true;
-
-      script.removeEventListener('load', initializeTurnstile);
-    };
-  }, [turnstileSiteKey]);
-
-  /* =========================================================
-     CLEANUP TURNSTILE
-  ========================================================= */
-
-  useEffect(() => {
-    return () => {
-      if (window.turnstile && turnstileWidgetIdRef.current) {
-        try {
-          window.turnstile.remove(turnstileWidgetIdRef.current);
-        } catch {
-          // Ignore cleanup error.
-        }
-      }
-
-      turnstileWidgetIdRef.current = null;
-    };
-  }, []);
 
   /* =========================================================
      POPUP AUTO CLOSE
@@ -346,143 +72,9 @@ export default function ContactSection() {
     };
   }, [popupMessage]);
 
-  /* =========================================================
-     START CLOUDFLARE VERIFICATION
-
-     CAPTCHA can ONLY start after the entire form
-     has been completed.
-  ========================================================= */
-
-  function startCaptchaVerification() {
-    /*
-     * Prevent verification while submitting.
-     */
-    if (isSubmitting) {
-      return;
-    }
-
-    /*
-     * Do not allow CAPTCHA before all form fields
-     * have been completed.
-     */
-    if (!isFormComplete) {
-      setPopupMessage('Please complete all required fields before CAPTCHA verification.');
-
-      return;
-    }
-
-    captchaAttemptedRef.current = true;
-
-    /*
-     * Make sure Turnstile is loaded.
-     */
-    if (!window.turnstile) {
-      setCaptchaStatus('error');
-      captchaAttemptedRef.current = false;
-
-      setPopupMessage('CAPTCHA is still loading. Please try again.');
-
-      return;
-    }
-
-    /*
-     * Make sure the widget exists.
-     */
-    if (!turnstileWidgetIdRef.current) {
-      setCaptchaStatus('error');
-      captchaAttemptedRef.current = false;
-
-      setPopupMessage('CAPTCHA is not ready. Please refresh the page and try again.');
-
-      return;
-    }
-
-    /*
-     * Do not execute again if already verified.
-     */
-    if (captchaToken) {
-      return;
-    }
-
-    try {
-      setCaptchaStatus('verifying');
-
-      setIsRefreshingCaptcha(false);
-
-      setPopupMessage(null);
-
-      window.turnstile.execute(turnstileWidgetIdRef.current);
-    } catch {
-      setCaptchaStatus('error');
-      captchaAttemptedRef.current = false;
-
-      setPopupMessage('Unable to start CAPTCHA verification. Please try again.');
-    }
-  }
-
-  /* =========================================================
-     REFRESH / RESET TURNSTILE
-
-     IMPORTANT:
-     This function intentionally does NOT clear popupMessage.
-
-     This means:
-
-     setPopupMessage('Thank you!');
-     resetTurnstile();
-
-     will keep the success message visible.
-  ========================================================= */
-
-  function resetTurnstile() {
-    captchaAttemptedRef.current = false;
-
-    /*
-     * Remove current token.
-     */
+  function resetCaptcha() {
     setCaptchaToken('');
-
-    /*
-     * Reset status.
-     */
-    setCaptchaStatus('loading');
-
-    /*
-     * Show refresh state.
-     */
-    setIsRefreshingCaptcha(true);
-
-    /*
-     * IMPORTANT:
-     * Do NOT call setPopupMessage(null) here.
-     */
-
-    if (window.turnstile && turnstileWidgetIdRef.current) {
-      try {
-        window.turnstile.reset(turnstileWidgetIdRef.current);
-
-        /*
-         * Give Turnstile a moment to reset.
-         */
-        window.setTimeout(() => {
-          setCaptchaStatus('ready');
-
-          setIsRefreshingCaptcha(false);
-        }, 250);
-      } catch {
-        setCaptchaStatus('error');
-
-        setIsRefreshingCaptcha(false);
-
-        setPopupMessage('Unable to refresh CAPTCHA. Please try again.');
-      }
-    } else {
-      setCaptchaStatus('error');
-
-      setIsRefreshingCaptcha(false);
-
-      setPopupMessage('CAPTCHA is not available. Please refresh the page.');
-    }
+    setCaptchaResetKey((current) => current + 1);
   }
 
   /* =========================================================
@@ -590,12 +182,9 @@ export default function ContactSection() {
 
       /* =====================================================
          RESET CAPTCHA
-
-         resetTurnstile() intentionally does not clear
-         popupMessage, so the success message remains.
       ===================================================== */
 
-      resetTurnstile();
+      resetCaptcha();
     } catch (error) {
       /*
        * Show API/backend error.
@@ -605,12 +194,9 @@ export default function ContactSection() {
       /*
        * Turnstile tokens are single-use.
        *
-       * Always create a fresh token after a failed
-       * submission.
-       *
-       * resetTurnstile() does not clear the error message.
+       * Always create a fresh token after a failed submission.
        */
-      resetTurnstile();
+      resetCaptcha();
     } finally {
       setIsSubmitting(false);
     }
@@ -766,120 +352,12 @@ export default function ContactSection() {
               onChange={(event) => setMessage(event.target.value)}
             />
 
-            {/* =================================================
-                CUSTOM CLOUDFLARE CAPTCHA
-            ================================================== */}
-
-            <div className="contact-captcha">
-              <label className="captcha-title">CAPTCHA *</label>
-
-              <div
-                className={`custom-captcha ${
-                  captchaStatus === 'verified' ? 'custom-captcha-verified' : ''
-                } ${captchaStatus === 'error' ? 'custom-captcha-error' : ''}`}
-              >
-                {/* CHECK / SHIELD ICON */}
-
-                <div
-                  className={`captcha-check ${
-                    captchaStatus === 'verified' ? 'captcha-check-success' : ''
-                  } ${captchaStatus === 'verifying' ? 'captcha-check-loading' : ''}`}
-                >
-                  {captchaStatus === 'verified' ? (
-                    <ShieldCheck size={22} />
-                  ) : captchaStatus === 'verifying' ? (
-                    <RefreshCw size={20} className="captcha-spin" />
-                  ) : (
-                    <span />
-                  )}
-                </div>
-
-                {/* TEXT */}
-
-                <div className="captcha-content">
-                  <strong>
-                    {captchaStatus === 'verified'
-                      ? 'Verification successful'
-                      : captchaStatus === 'verifying'
-                        ? 'Verification in progress'
-                        : captchaStatus === 'error'
-                          ? 'Verification failed'
-                          : 'Verify you are human'}
-                  </strong>
-
-                  <small>
-                    {captchaStatus === 'verified'
-                      ? 'You can now submit the form.'
-                      : captchaStatus === 'verifying'
-                        ? null
-                        : captchaStatus === 'error'
-                          ? 'Please try again.'
-                          : !isFormComplete
-                            ? 'Complete all fields above first.'
-                            : 'Click to complete the security check.'}
-                  </small>
-                </div>
-
-                {/* =================================================
-                    I'M HUMAN BUTTON
-                ================================================== */}
-
-                {captchaStatus !== 'verified' && captchaStatus !== 'error' && (
-                  <button
-                    type="button"
-                    className="captcha-verify-button"
-                    onClick={startCaptchaVerification}
-                    disabled={
-                      !isFormComplete ||
-                      captchaStatus === 'loading' ||
-                      captchaStatus === 'verifying' ||
-                      isRefreshingCaptcha ||
-                      isSubmitting
-                    }
-                    title={
-                      !isFormComplete
-                        ? 'Complete all required fields first'
-                        : 'Verify you are human'
-                    }
-                  >
-                    {captchaStatus === 'loading' || captchaStatus === 'verifying' ? (
-                      <span
-                        className="captcha-button-spinner"
-                        aria-label={
-                          captchaStatus === 'loading' ? 'Loading verification' : 'Verifying request'
-                        }
-                        role="status"
-                        aria-hidden="false"
-                      />
-                    ) : (
-                      'I’m human'
-                    )}
-                  </button>
-                )}
-
-                {/* =================================================
-                    REFRESH BUTTON
-                ================================================== */}
-
-                {captchaStatus === 'error' && (
-                  <button
-                    type="button"
-                    className="captcha-refresh-icon-button"
-                    onClick={resetTurnstile}
-                    disabled={isRefreshingCaptcha || isSubmitting}
-                    aria-label="Retry CAPTCHA verification"
-                  >
-                    <RefreshCw size={18} className={isRefreshingCaptcha ? 'captcha-spin' : ''} />
-                  </button>
-                )}
-              </div>
-
-              {/* =================================================
-                  INVISIBLE TURNSTILE
-              ================================================== */}
-
-              <div ref={turnstileContainerRef} className="turnstile-invisible" aria-hidden="true" />
-            </div>
+            <CloudflareCaptcha
+              siteKey={turnstileSiteKey}
+              isComplete={isFormComplete && !isSubmitting}
+              resetKey={captchaResetKey}
+              onTokenChange={(token) => setCaptchaToken(token ?? '')}
+            />
             <br />
 
             {/* =================================================

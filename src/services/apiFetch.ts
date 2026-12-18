@@ -25,6 +25,7 @@ export async function apiFetch<T>(endpoint: string, options: FetchOptions = {}):
 
   const config: RequestInit = {
     ...customConfig,
+    cache: customConfig.cache ?? 'no-store',
     headers: {
       'Content-Type': 'application/json',
       ...headers,

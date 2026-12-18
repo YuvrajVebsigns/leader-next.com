@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { Menu, X, ChevronDown, ArrowUpRight } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { fetchWebsitePages, type WebsitePageSummary } from '@/services/pages.service';
 
@@ -45,24 +45,18 @@ function getJuryPageLinks(pages: WebsitePageSummary[]) {
 }
 
 export default function Navbar() {
+  type DropdownName = 'about' | 'winners' | 'speakers' | 'partners' | 'jury';
+
   const pathname = usePathname();
 
   const [isHidden, setIsHidden] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [aboutOpen, setAboutOpen] = useState(false);
-  const [winnersOpen, setWinnersOpen] = useState(false);
-  const [speakersOpen, setSpeakersOpen] = useState(false);
-  const [partnersOpen, setPartnersOpen] = useState(false);
-  const [juryOpen, setJuryOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<DropdownName | null>(null);
   const [juryLinks, setJuryLinks] = useState<ReturnType<typeof getJuryPageLinks>>([]);
   const navbarRef = useRef<HTMLElement>(null);
 
-  const aboutCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const winnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const speakersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const partnersCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const juryCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dropdownCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const isWinnerPage = pathname.startsWith('/winners');
   const isAboutPage = pathname.startsWith('/aboutus');
@@ -70,84 +64,38 @@ export default function Navbar() {
   const isPartnerPage = pathname.startsWith('/partners');
   const isJuryPage = pathname.startsWith('/jury');
 
-  const openAbout = () => {
-    if (aboutCloseTimer.current) clearTimeout(aboutCloseTimer.current);
-    aboutCloseTimer.current = null;
-    setAboutOpen(true);
+  const openDropdownMenu = (dropdown: DropdownName) => {
+    if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
+    dropdownCloseTimer.current = null;
+    setOpenDropdown(dropdown);
   };
 
-  const closeAbout = () => {
-    if (aboutCloseTimer.current) clearTimeout(aboutCloseTimer.current);
-    aboutCloseTimer.current = setTimeout(() => {
-      setAboutOpen(false);
-      aboutCloseTimer.current = null;
+  const closeDropdownMenu = (dropdown: DropdownName) => {
+    if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
+    dropdownCloseTimer.current = setTimeout(() => {
+      setOpenDropdown((currentDropdown) => (currentDropdown === dropdown ? null : currentDropdown));
+      dropdownCloseTimer.current = null;
     }, 140);
   };
 
-  const openWinners = () => {
-    if (winnersCloseTimer.current) clearTimeout(winnersCloseTimer.current);
-    winnersCloseTimer.current = null;
-    setWinnersOpen(true);
-  };
+  const toggleDropdownMenu = (dropdown: DropdownName, event: MouseEvent<HTMLButtonElement>) => {
+    if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
+    dropdownCloseTimer.current = null;
 
-  const closeWinners = () => {
-    if (winnersCloseTimer.current) clearTimeout(winnersCloseTimer.current);
-    winnersCloseTimer.current = setTimeout(() => {
-      setWinnersOpen(false);
-      winnersCloseTimer.current = null;
-    }, 140);
-  };
+    const hoverPointerClick =
+      event.detail > 0 && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  const openSpeakers = () => {
-    if (speakersCloseTimer.current) clearTimeout(speakersCloseTimer.current);
-    speakersCloseTimer.current = null;
-    setSpeakersOpen(true);
-  };
-
-  const closeSpeakers = () => {
-    if (speakersCloseTimer.current) clearTimeout(speakersCloseTimer.current);
-    speakersCloseTimer.current = setTimeout(() => {
-      setSpeakersOpen(false);
-      speakersCloseTimer.current = null;
-    }, 140);
-  };
-
-  const openPartners = () => {
-    if (partnersCloseTimer.current) clearTimeout(partnersCloseTimer.current);
-    partnersCloseTimer.current = null;
-    setPartnersOpen(true);
-  };
-
-  const closePartners = () => {
-    if (partnersCloseTimer.current) clearTimeout(partnersCloseTimer.current);
-    partnersCloseTimer.current = setTimeout(() => {
-      setPartnersOpen(false);
-      partnersCloseTimer.current = null;
-    }, 140);
-  };
-
-  const openJury = () => {
-    if (juryCloseTimer.current) clearTimeout(juryCloseTimer.current);
-    juryCloseTimer.current = null;
-    setJuryOpen(true);
-  };
-
-  const closeJury = () => {
-    if (juryCloseTimer.current) clearTimeout(juryCloseTimer.current);
-    juryCloseTimer.current = setTimeout(() => {
-      setJuryOpen(false);
-      juryCloseTimer.current = null;
-    }, 140);
+    setOpenDropdown((currentDropdown) =>
+      hoverPointerClick || currentDropdown !== dropdown ? dropdown : null,
+    );
   };
 
   const closeAllMenus = () => {
     setMobileOpen(false);
-    setAboutOpen(false);
-    setWinnersOpen(false);
-    setSpeakersOpen(false);
-    setPartnersOpen(false);
-    setJuryOpen(false);
+    setOpenDropdown(null);
     setIsHidden(false);
+    if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
+    dropdownCloseTimer.current = null;
   };
 
   useEffect(() => {
@@ -185,37 +133,23 @@ export default function Navbar() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
 
-      if (aboutCloseTimer.current) clearTimeout(aboutCloseTimer.current);
-      if (winnersCloseTimer.current) clearTimeout(winnersCloseTimer.current);
-      if (speakersCloseTimer.current) clearTimeout(speakersCloseTimer.current);
-      if (partnersCloseTimer.current) clearTimeout(partnersCloseTimer.current);
-      if (juryCloseTimer.current) clearTimeout(juryCloseTimer.current);
+      if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
     };
   }, [lastScrollY]);
 
   useEffect(() => {
-    if (!mobileOpen) return;
+    if (!mobileOpen && !openDropdown) return;
 
     const handleOutsidePointerDown = (event: PointerEvent) => {
-      if (
-        !window.matchMedia('(max-width: 992px)').matches ||
-        !(event.target instanceof Node) ||
-        navbarRef.current?.contains(event.target)
-      ) {
-        return;
-      }
+      if (!(event.target instanceof Node) || navbarRef.current?.contains(event.target)) return;
 
-      setMobileOpen(false);
-      setAboutOpen(false);
-      setWinnersOpen(false);
-      setSpeakersOpen(false);
-      setPartnersOpen(false);
-      setJuryOpen(false);
+      if (window.matchMedia('(max-width: 992px)').matches) setMobileOpen(false);
+      setOpenDropdown(null);
     };
 
     document.addEventListener('pointerdown', handleOutsidePointerDown);
     return () => document.removeEventListener('pointerdown', handleOutsidePointerDown);
-  }, [mobileOpen]);
+  }, [mobileOpen, openDropdown]);
 
   return (
     <header
@@ -242,7 +176,16 @@ export default function Navbar() {
           />
         </Link>
 
-        <nav className={`navbar-menu ${mobileOpen ? 'open' : ''}`}>
+        <nav
+          className={`navbar-menu ${mobileOpen ? 'open' : ''}`}
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') {
+              if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
+              dropdownCloseTimer.current = null;
+              setOpenDropdown(null);
+            }
+          }}
+        >
           {/* <Link
             href="/"
             className={`nav-link ${pathname === '/' && activeHash === '' ? 'active' : ''}`}
@@ -256,25 +199,25 @@ export default function Navbar() {
           ================================================= */}
 
           <div
-            className={`nav-dropdown ${aboutOpen ? 'open' : ''}`}
-            onMouseEnter={openAbout}
-            onMouseLeave={closeAbout}
+            className={`nav-dropdown ${openDropdown === 'about' ? 'open' : ''}`}
+            onMouseEnter={() => openDropdownMenu('about')}
+            onMouseLeave={() => closeDropdownMenu('about')}
           >
             <button
               type="button"
               className={`nav-link ${isAboutPage ? 'active' : ''}`}
-              aria-expanded={aboutOpen}
-              onClick={() => setAboutOpen((open) => !open)}
+              aria-expanded={openDropdown === 'about'}
+              onClick={(event) => toggleDropdownMenu('about', event)}
             >
               About Us
               <ChevronDown size={16} />
             </button>
 
-            {aboutOpen && (
+            {openDropdown === 'about' && (
               <div
                 className="mega-panel about-dropdown-panel"
-                onMouseEnter={openAbout}
-                onMouseLeave={closeAbout}
+                onMouseEnter={() => openDropdownMenu('about')}
+                onMouseLeave={() => closeDropdownMenu('about')}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
@@ -307,22 +250,26 @@ export default function Navbar() {
           </Link>
 
           <div
-            className={`nav-dropdown ${partnersOpen ? 'open' : ''}`}
-            onMouseEnter={openPartners}
-            onMouseLeave={closePartners}
+            className={`nav-dropdown ${openDropdown === 'partners' ? 'open' : ''}`}
+            onMouseEnter={() => openDropdownMenu('partners')}
+            onMouseLeave={() => closeDropdownMenu('partners')}
           >
             <button
               type="button"
               className={`nav-link ${isPartnerPage ? 'active' : ''}`}
-              aria-expanded={partnersOpen}
-              onClick={() => setPartnersOpen((open) => !open)}
+              aria-expanded={openDropdown === 'partners'}
+              onClick={(event) => toggleDropdownMenu('partners', event)}
             >
               Partners
               <ChevronDown size={16} />
             </button>
 
-            {partnersOpen && (
-              <div className="mega-panel" onMouseEnter={openPartners} onMouseLeave={closePartners}>
+            {openDropdown === 'partners' && (
+              <div
+                className="mega-panel"
+                onMouseEnter={() => openDropdownMenu('partners')}
+                onMouseLeave={() => closeDropdownMenu('partners')}
+              >
                 <div className="mega-inner">
                   <div className="mega-column">
                     <ul>
@@ -362,22 +309,26 @@ export default function Navbar() {
           </Link> */}
 
           <div
-            className={`nav-dropdown ${winnersOpen ? 'open' : ''}`}
-            onMouseEnter={openWinners}
-            onMouseLeave={closeWinners}
+            className={`nav-dropdown ${openDropdown === 'winners' ? 'open' : ''}`}
+            onMouseEnter={() => openDropdownMenu('winners')}
+            onMouseLeave={() => closeDropdownMenu('winners')}
           >
             <button
               type="button"
               className={`nav-link ${isWinnerPage ? 'active' : ''}`}
-              aria-expanded={winnersOpen}
-              onClick={() => setWinnersOpen((open) => !open)}
+              aria-expanded={openDropdown === 'winners'}
+              onClick={(event) => toggleDropdownMenu('winners', event)}
             >
               Winners
               <ChevronDown size={16} />
             </button>
 
-            {winnersOpen && (
-              <div className="mega-panel" onMouseEnter={openWinners} onMouseLeave={closeWinners}>
+            {openDropdown === 'winners' && (
+              <div
+                className="mega-panel"
+                onMouseEnter={() => openDropdownMenu('winners')}
+                onMouseLeave={() => closeDropdownMenu('winners')}
+              >
                 <div className="mega-inner">
                   <div className="mega-column">
                     <ul>
@@ -417,22 +368,26 @@ export default function Navbar() {
             )}
           </div>
           <div
-            className={`nav-dropdown ${speakersOpen ? 'open' : ''}`}
-            onMouseEnter={openSpeakers}
-            onMouseLeave={closeSpeakers}
+            className={`nav-dropdown ${openDropdown === 'speakers' ? 'open' : ''}`}
+            onMouseEnter={() => openDropdownMenu('speakers')}
+            onMouseLeave={() => closeDropdownMenu('speakers')}
           >
             <button
               type="button"
               className={`nav-link ${isSpeakerPage ? 'active' : ''}`}
-              aria-expanded={speakersOpen}
-              onClick={() => setSpeakersOpen((open) => !open)}
+              aria-expanded={openDropdown === 'speakers'}
+              onClick={(event) => toggleDropdownMenu('speakers', event)}
             >
               Speakers
               <ChevronDown size={16} />
             </button>
 
-            {speakersOpen && (
-              <div className="mega-panel" onMouseEnter={openSpeakers} onMouseLeave={closeSpeakers}>
+            {openDropdown === 'speakers' && (
+              <div
+                className="mega-panel"
+                onMouseEnter={() => openDropdownMenu('speakers')}
+                onMouseLeave={() => closeDropdownMenu('speakers')}
+              >
                 <div className="mega-inner">
                   <div className="mega-column">
                     <ul>
@@ -473,21 +428,25 @@ export default function Navbar() {
           </div>
           {juryLinks.length > 0 ? (
             <div
-              className={`nav-dropdown ${juryOpen ? 'open' : ''}`}
-              onMouseEnter={openJury}
-              onMouseLeave={closeJury}
+              className={`nav-dropdown ${openDropdown === 'jury' ? 'open' : ''}`}
+              onMouseEnter={() => openDropdownMenu('jury')}
+              onMouseLeave={() => closeDropdownMenu('jury')}
             >
               <button
                 type="button"
                 className={`nav-link ${isJuryPage ? 'active' : ''}`}
-                aria-expanded={juryOpen}
-                onClick={() => setJuryOpen((open) => !open)}
+                aria-expanded={openDropdown === 'jury'}
+                onClick={(event) => toggleDropdownMenu('jury', event)}
               >
                 Jury <ChevronDown size={16} />
               </button>
 
-              {juryOpen && (
-                <div className="mega-panel" onMouseEnter={openJury} onMouseLeave={closeJury}>
+              {openDropdown === 'jury' && (
+                <div
+                  className="mega-panel"
+                  onMouseEnter={() => openDropdownMenu('jury')}
+                  onMouseLeave={() => closeDropdownMenu('jury')}
+                >
                   <div className="mega-inner">
                     <div className="mega-column">
                       <ul>
@@ -525,18 +484,18 @@ export default function Navbar() {
             Nomination
           </Link>
 
-          <Link
+          {/* <Link
             href="/contact-us"
             className={`nav-link ${pathname === '/contact-us' ? 'active' : ''}`}
             onClick={closeAllMenus}
           >
             Contact
-          </Link>
+          </Link> */}
         </nav>
 
         <div className="navbar-actions">
           <Link href="/contact-us" className="talk-btn" onClick={closeAllMenus}>
-            <span>Let’s Talk</span>
+            <span>Contact Us</span>
 
             <div className="talk-btn-icon">
               <ArrowUpRight size={18} />

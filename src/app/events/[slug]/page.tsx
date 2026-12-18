@@ -11,7 +11,6 @@ import ClientErrorBoundary from '@/components/ClientErrorBoundary';
 import EventDetailsAnimated from '@/components/EventDetailsAnimated';
 import EventSponsorsSection from '@/components/EventSponsorsSection';
 import PageLoader from '@/components/PageLoader';
-import shareStyles from '@/components/ShareFeedback.module.css';
 import { resolveEventSponsors } from '@/lib/event-sponsors';
 import {
   fetchWebsiteEventByIdOrSlug,
@@ -229,9 +228,10 @@ export default function EventDetailsPage() {
 
   if (isLoading) {
     return (
-      <main className="event-details-page">
-        <div className="py-20">
+      <main className="event-details-page event-details-loading">
+        <div className="event-details-loading-indicator">
           <PageLoader label="Loading event" />
+          {/* <p>Loading event...</p> */}
         </div>
       </main>
     );
@@ -451,108 +451,109 @@ export default function EventDetailsPage() {
                 ))}
               </div>
             ) : null}
+          </div>
 
-            <div style={{ marginTop: 24 }}>
-              {/* <Link href="/register" className="talk-btn">
-                Registration
-              </Link> */}
-              <Link
-                href={`/register?event=${encodeURIComponent(event?.id || slug)}`}
+          <div className="event-details-backbar">
+            <Link href="/events" className="backbutton" aria-label="Back to events">
+              <span>Back</span>
+              <span className="talk-btn-icon">
+                <ArrowUpRight size={18} />
+              </span>
+            </Link>
+
+            <Link
+              href={`/register?event=${encodeURIComponent(event?.id || slug)}`}
+              className="talk-btn"
+            >
+              <span>Registration</span>
+              <span className="talk-btn-icon">
+                <ArrowUpRight size={18} />
+              </span>
+            </Link>
+
+            <div className="share-container">
+              <button
+                type="button"
                 className="talk-btn"
+                onClick={() => setShowShareOptions((s) => !s)}
+                aria-expanded={showShareOptions}
+                aria-haspopup="menu"
+                id="share-button"
               >
-                <span>Registration</span>
-
-                <div className="talk-btn-icon">
+                <span>Share Event</span>
+                <span className="talk-btn-icon">
                   <ArrowUpRight size={18} />
+                </span>
+              </button>
+
+              {showShareOptions ? (
+                <div className="share-popup" role="menu" aria-labelledby="share-button">
+                  <button
+                    type="button"
+                    onClick={handleShareWhatsApp}
+                    className="share-option whatsapp"
+                    role="menuitem"
+                    aria-label="Share on WhatsApp"
+                    title="WhatsApp"
+                  >
+                    <FaWhatsapp aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShareFacebook}
+                    className="share-option facebook"
+                    role="menuitem"
+                    aria-label="Share on Facebook"
+                    title="Facebook"
+                  >
+                    <FaFacebookF aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShareTwitter}
+                    className="share-option twitter"
+                    role="menuitem"
+                    aria-label="Share on X"
+                    title="X"
+                  >
+                    <FaXTwitter aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleShareInstagram}
+                    className="share-option instagram"
+                    role="menuitem"
+                    aria-label="Share on Instagram"
+                    title="Instagram"
+                  >
+                    <FaInstagram aria-hidden="true" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={copyLinkToClipboard}
+                    className={`share-option copy share-feedback-copyButton`}
+                    role="menuitem"
+                    aria-label="Copy event link"
+                    title="Copy link"
+                  >
+                    <FaLink aria-hidden="true" />
+                    {copyLinkStatus ? (
+                      <span
+                        className={`share-feedback-feedback ${
+                          copyLinkStatus === 'error' ? 'share-feedback-feedbackError' : ''
+                        }`}
+                        role="status"
+                      >
+                        {copyLinkStatus === 'copied' ? 'Link copied' : 'Could not copy link'}
+                      </span>
+                    ) : null}
+                  </button>
                 </div>
-              </Link>
-            </div>
-
-            <div style={{ marginTop: 24 }}>
-              <div className="share-container">
-                <button
-                  type="button"
-                  className="talk-btn"
-                  onClick={() => setShowShareOptions((s) => !s)}
-                  aria-expanded={showShareOptions}
-                  aria-haspopup="menu"
-                  id="share-button"
-                >
-                  <span>Share Event</span>
-                  <div className="talk-btn-icon">
-                    <ArrowUpRight size={18} />
-                  </div>
-                </button>
-
-                {showShareOptions ? (
-                  <div className="share-popup" role="menu" aria-labelledby="share-button">
-                    <button
-                      type="button"
-                      onClick={handleShareWhatsApp}
-                      className="share-option whatsapp"
-                      role="menuitem"
-                      aria-label="Share on WhatsApp"
-                      title="WhatsApp"
-                    >
-                      <FaWhatsapp aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleShareFacebook}
-                      className="share-option facebook"
-                      role="menuitem"
-                      aria-label="Share on Facebook"
-                      title="Facebook"
-                    >
-                      <FaFacebookF aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleShareTwitter}
-                      className="share-option twitter"
-                      role="menuitem"
-                      aria-label="Share on X"
-                      title="X"
-                    >
-                      <FaXTwitter aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleShareInstagram}
-                      className="share-option instagram"
-                      role="menuitem"
-                      aria-label="Share on Instagram"
-                      title="Instagram"
-                    >
-                      <FaInstagram aria-hidden="true" />
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={copyLinkToClipboard}
-                      className={`share-option copy ${shareStyles.copyButton}`}
-                      role="menuitem"
-                      aria-label="Copy event link"
-                      title="Copy link"
-                    >
-                      <FaLink aria-hidden="true" />
-                      {copyLinkStatus ? (
-                        <span
-                          className={`${shareStyles.feedback} ${
-                            copyLinkStatus === 'error' ? shareStyles.feedbackError : ''
-                          }`}
-                          role="status"
-                        >
-                          {copyLinkStatus === 'copied' ? 'Link copied' : 'Could not copy link'}
-                        </span>
-                      ) : null}
-                    </button>
-                  </div>
-                ) : null}
-              </div>
+              ) : null}
             </div>
           </div>
         </ClientErrorBoundary>

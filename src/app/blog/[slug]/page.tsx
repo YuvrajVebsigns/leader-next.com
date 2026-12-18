@@ -19,7 +19,6 @@ import {
   type WebsiteBlogDetailItem,
   type WebsiteBlogItem,
 } from '@/services/blogs.service';
-import shareStyles from '@/components/ShareFeedback.module.css';
 
 function AnimatedBlock({
   children,
@@ -592,7 +591,7 @@ export default function BlogDetailsPage() {
                       <button
                         type="button"
                         onClick={copyLinkToClipboard}
-                        className={`share-option copy ${shareStyles.copyButton}`}
+                        className={`share-option copy share-feedback-copyButton`}
                         role="menuitem"
                         aria-label="Copy blog link"
                         title="Copy link"
@@ -601,8 +600,8 @@ export default function BlogDetailsPage() {
                         {copyLinkStatus ? (
                           <span
                             id="share-copy-feedback"
-                            className={`${shareStyles.feedback} ${
-                              copyLinkStatus === 'error' ? shareStyles.feedbackError : ''
+                            className={`share-feedback-feedback ${
+                              copyLinkStatus === 'error' ? 'share-feedback-feedbackError' : ''
                             }`}
                             role="status"
                           >

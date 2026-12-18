@@ -232,6 +232,7 @@ export default function RegisterPage() {
                   <CountryCodeSelect
                     id="registration-country-code"
                     value={country}
+                    menuPlacement="bottom"
                     disabled={loading}
                     onChange={(nextCountry) => {
                       setCountry(nextCountry ?? 'IN');
@@ -302,7 +303,7 @@ export default function RegisterPage() {
                   )}
                 </label>
 
-                <label className="registration-label">
+                {/* <label className="registration-label">
                   Select Event*
                   <select
                     value={selectedEvent}
@@ -328,7 +329,7 @@ export default function RegisterPage() {
                   {errors.selectedEvent && (
                     <div className="registration-error">{errors.selectedEvent}</div>
                   )}
-                </label>
+                </label> */}
 
                 <div className="registration-button-wrap">
                   <button

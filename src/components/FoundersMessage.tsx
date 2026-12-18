@@ -28,13 +28,12 @@ export default function FoundersMessage() {
             landscape, they will be the architects of transformative change. Hand in hand with
             technologies like AI, IoT, Virtual reality, etc., they are all set to disrupt
             traditional business models and drive innovation across industries.
+            <span className="founder-readmore-wrap">
+              <Link href="/foundermessage" className="founder-readmore-btn">
+                Read more
+              </Link>
+            </span>
           </p>
-
-          <div className="founder-readmore-wrap">
-            <Link href="/foundermessage" className="founder-readmore-btn">
-              Read more
-            </Link>
-          </div>
 
           {/* <div className="founder-quote">
             <Quote size={24} />

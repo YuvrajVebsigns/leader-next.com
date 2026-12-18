@@ -32,6 +32,7 @@ async function getNominationStatusResponse(): Promise<NominationStatusResponse> 
   return apiFetch<NominationStatusResponse>(API_ENDPOINTS.WEBSITE.NOMINATION_STATUS, {
     method: 'GET',
     requireAuth: false,
+    cache: 'no-store',
     headers: {
       ...buildWebsiteAuthHeaders(auth),
       'x-website-domain': auth.domain,
@@ -73,6 +74,7 @@ async function getNominationOptionsResponse(): Promise<NominationOptions> {
       {
         method: 'GET',
         requireAuth: false,
+        cache: 'no-store',
         headers,
       },
     ),
@@ -81,6 +83,7 @@ async function getNominationOptionsResponse(): Promise<NominationOptions> {
       {
         method: 'GET',
         requireAuth: false,
+        cache: 'no-store',
         headers,
       },
     ),
@@ -118,10 +121,20 @@ export async function fetchWebsiteNominationOptions(): Promise<NominationOptions
 }
 
 function isNominationActive(response: NominationStatusResponse): boolean {
-  return (
-    response.success === true &&
-    (response.data?.nominationActive ?? response.data?.isActive) === true
-  );
+  if (response.success === false) {
+    throw new Error(response.message || 'Unable to verify nomination status.');
+  }
+
+  const active =
+    response.data?.nominationActive ??
+    response.data?.isActive ??
+    response.nominationActive ??
+    response.isActive;
+  if (typeof active !== 'boolean') {
+    throw new Error(response.message || 'The nomination status response is invalid.');
+  }
+
+  return active;
 }
 
 export async function fetchWebsiteNominationStatus(): Promise<boolean> {
@@ -201,6 +214,7 @@ async function postNomination(body: SubmitNominationApiBody) {
   return apiFetch<NominationResponse>(API_ENDPOINTS.WEBSITE.NOMINATIONS, {
     method: 'POST',
     requireAuth: false,
+    cache: 'no-store',
     headers: buildWebsiteAuthHeaders(auth),
     body: JSON.stringify(body),
   });

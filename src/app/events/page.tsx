@@ -192,9 +192,11 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { SlidersHorizontal } from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import EventCard from '@/components/EventCard';
+import CustomDropdown from '@/components/CustomDropdown';
 import {
   fetchWebsiteEvents,
   getWebsiteEventImage,
@@ -227,6 +229,10 @@ const eventFormatFilters: { value: EventFormatFilter; label: string }[] = [
   { value: 'online', label: 'Online' },
   { value: 'offline', label: 'Offline' },
 ];
+
+function isEventFormatFilter(value: string): value is EventFormatFilter {
+  return eventFormatFilters.some((filter) => filter.value === value);
+}
 
 function getEventFormat(event: WebsiteEvent): 'online' | 'offline' | null {
   const format = event.type?.trim().toLowerCase();
@@ -334,18 +340,24 @@ export default function EventsPage() {
 
       <section className="project-section event-listing-section">
         <div className="project-container">
-          <div className="event-format-filters" role="group" aria-label="Filter events by format">
-            {eventFormatFilters.map((filter) => (
-              <button
-                key={filter.value}
-                type="button"
-                className="event-format-filter"
-                aria-pressed={selectedFormat === filter.value}
-                onClick={() => setSelectedFormat(filter.value)}
-              >
-                {filter.label}
-              </button>
-            ))}
+          <div className="custom-dropdown-eventFormatFilters">
+            <div className="custom-dropdown-eventFormatControl">
+              <CustomDropdown
+                id="event-format-filter"
+                ariaLabel="Filter events by format"
+                value={selectedFormat}
+                options={eventFormatFilters}
+                placeholder="All"
+                leadingIcon={<SlidersHorizontal size={16} aria-hidden="true" />}
+                className="custom-dropdown-eventsFormat"
+                onChange={(value) => {
+                  if (!isEventFormatFilter(value)) {
+                    throw new Error(`Unknown event format filter: ${value}`);
+                  }
+                  setSelectedFormat(value);
+                }}
+              />
+            </div>
           </div>
 
           <div className="event-grid" aria-live="polite">

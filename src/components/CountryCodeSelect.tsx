@@ -4,13 +4,13 @@ import { useId, useMemo } from 'react';
 import en from 'react-phone-number-input/locale/en.json';
 import { getCountries, getCountryCallingCode, type Country } from 'react-phone-number-input';
 import CustomDropdown from '@/components/CustomDropdown';
-import styles from './CustomDropdown.module.css';
 
 type CountryCodeSelectProps = {
   value: Country | undefined;
   onChange: (country: Country | undefined) => void;
   disabled?: boolean;
   id?: string;
+  menuPlacement?: 'auto' | 'bottom';
 };
 
 export function getDialCodeFromCountry(country: Country | undefined): string {
@@ -27,6 +27,7 @@ export default function CountryCodeSelect({
   onChange,
   disabled,
   id,
+  menuPlacement,
 }: CountryCodeSelectProps) {
   const generatedId = useId();
   const dropdownId = id ?? generatedId;
@@ -55,10 +56,11 @@ export default function CountryCodeSelect({
     <CustomDropdown
       id={dropdownId}
       ariaLabel="Select country code"
-      className={styles.countryCode}
+      className="custom-dropdown-countryCode"
       value={value ?? ''}
       options={options.map(({ country, label }) => ({ value: country, label }))}
       placeholder="Select country code"
+      menuPlacement={menuPlacement}
       disabled={disabled}
       onChange={(nextCountry) =>
         onChange(options.find(({ country }) => country === nextCountry)?.country)

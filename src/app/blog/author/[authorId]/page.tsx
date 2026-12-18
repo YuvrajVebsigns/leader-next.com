@@ -13,7 +13,6 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 import type { FormEvent } from 'react';
-import styles from './AuthorArchive.module.css';
 import PageLoader from '@/components/PageLoader';
 
 function getAuthorName(blog: WebsiteBlogItem): string {
@@ -113,7 +112,7 @@ function AuthorArchiveBlogCard({
   }
 
   return (
-    <div className={styles.cardWrapper}>
+    <div className="author-archive-cardWrapper">
       <BlogCard
         title={blog.title}
         authorName={getAuthorName(blog) || authorName}
@@ -122,10 +121,10 @@ function AuthorArchiveBlogCard({
         imageAlt={blog.title}
         href={`/blog/${blog.slug}`}
         footerContent={
-          <span className={`${styles.engagement} blog-design-footer-extra`}>
+          <span className={`author-archive-engagement blog-design-footer-extra`}>
             <button
               type="button"
-              className={`${styles.engagementItem} ${styles.likeButton} ${isLiked ? styles.liked : ''}`}
+              className={`author-archive-engagementItem author-archive-likeButton ${isLiked ? 'author-archive-liked' : ''}`}
               aria-label={isLiked ? `Unlike blog, ${likes} likes` : `Like blog, ${likes} likes`}
               aria-pressed={isLiked}
               disabled={isSubmittingLike}
@@ -137,7 +136,7 @@ function AuthorArchiveBlogCard({
               <Heart size={13} fill={isLiked ? 'currentColor' : 'none'} aria-hidden="true" />
               {likes}
             </button>
-            <span className={styles.engagementItem} aria-label={`${comments} comments`}>
+            <span className="author-archive-engagementItem" aria-label={`${comments} comments`}>
               <MessageCircle size={13} aria-hidden="true" />
               {comments}
             </span>
@@ -145,7 +144,7 @@ function AuthorArchiveBlogCard({
         }
       />
       {likeError ? (
-        <p className={styles.likeError} role="status">
+        <p className="author-archive-likeError" role="status">
           {likeError}
         </p>
       ) : null}
@@ -218,9 +217,9 @@ export default function AuthorArchivePage() {
   }
 
   return (
-    <main className={styles.page}>
-      <div className={styles.container}>
-        <h1 className={styles.title}>
+    <main className="author-archive-page">
+      <div className="author-archive-container">
+        <h1 className="author-archive-title">
           More insights from{' '}
           {authorName ||
             authorSlug
@@ -229,13 +228,13 @@ export default function AuthorArchivePage() {
               .join(' ')}
         </h1>
 
-        <div className={styles.toolbar}>
-          <Link className={styles.back} href="/blog">
+        <div className="author-archive-toolbar">
+          <Link className="author-archive-back" href="/blog">
             <ArrowLeft size={15} aria-hidden="true" />
             Back
           </Link>
 
-          <form className={styles.search} onSubmit={handleSearch} role="search">
+          <form className="author-archive-search" onSubmit={handleSearch} role="search">
             <input
               aria-label="Search this author's posts"
               type="search"
@@ -247,15 +246,15 @@ export default function AuthorArchivePage() {
           </form>
         </div>
 
-        <div className={styles.grid}>
+        <div className="author-archive-grid">
           {isLoading ? (
-            <div className={styles.status}>
+            <div className="author-archive-status">
               <PageLoader label="Loading posts" />
             </div>
           ) : null}
-          {!isLoading && error ? <p className={styles.status}>{error}</p> : null}
+          {!isLoading && error ? <p className="author-archive-status">{error}</p> : null}
           {!isLoading && !error && filteredBlogs.length === 0 ? (
-            <p className={styles.status}>No posts found for this author.</p>
+            <p className="author-archive-status">No posts found for this author.</p>
           ) : null}
           {!isLoading && !error
             ? filteredBlogs.map((blog) => (

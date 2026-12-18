@@ -46,7 +46,7 @@ export default function Footer() {
       await subscribeWebsiteEmail(email);
 
       // Success popup
-      setSubscribePopupMessage('Operation successful');
+      setSubscribePopupMessage('Subscribed successful');
       setShowSubscribePopup(true);
 
       // Clear email after successful subscription
@@ -134,9 +134,9 @@ export default function Footer() {
               <h4 className="footer-title">Services</h4>
 
               <ul className="footer-links">
-                <li>
+                {/* <li>
                   <Link href="/aboutus">About Us</Link>
-                </li>
+                </li> */}
 
                 <li>
                   <Link href="/process">Process</Link>
@@ -170,9 +170,9 @@ export default function Footer() {
               <h4 className="footer-title">Resources</h4>
 
               <ul className="footer-links">
-                <li>
+                {/* <li>
                   <Link href="/blog">Blog</Link>
-                </li>
+                </li> */}
 
                 <li>
                   <Link href="/events">Event</Link>
@@ -371,7 +371,7 @@ export default function Footer() {
           ========================================= */}
 
           <div className="footer-copy">
-            © 2023 LeaderNext. All Rights Reserved |{' '}
+            © 2026 LeaderNext. All Rights Reserved |{' '}
             <Link href="/terms-and-conditions" className="footer-terms">
               Terms &amp; Conditions
             </Link>

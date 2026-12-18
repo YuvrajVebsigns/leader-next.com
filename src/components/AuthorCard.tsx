@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, X } from 'lucide-react';
-import styles from './AuthorCard.module.css';
 
 export type AuthorCardArticle = {
   title: string;
@@ -37,36 +36,36 @@ export default function AuthorCard({
   return (
     <aside
       id="blog-author-card"
-      className={`${styles.card} ${styles.detail}`}
+      className={`author-card-card author-card-detail`}
       aria-label={`${name} author profile`}
     >
-      <span className={styles.detailDecoration} aria-hidden="true" />
-      <header className={styles.header}>
-        <div className={styles.portrait}>
-          <span className={styles.portraitAccent} aria-hidden="true" />
+      <span className="author-card-detailDecoration" aria-hidden="true" />
+      <header className="author-card-header">
+        <div className="author-card-portrait">
+          <span className="author-card-portraitAccent" aria-hidden="true" />
           {author.imageUrl ? (
             <Image
-              className={styles.avatar}
+              className="author-card-avatar"
               src={author.imageUrl}
               alt={name}
               width={88}
               height={88}
             />
           ) : (
-            <span className={styles.initials} aria-hidden="true">
+            <span className="author-card-initials" aria-hidden="true">
               {name.charAt(0).toUpperCase()}
             </span>
           )}
         </div>
 
-        <div className={styles.identity}>
-          <h2 className={styles.name}>{name}</h2>
-          <div className={styles.meta}>
+        <div className="author-card-identity">
+          <h2 className="author-card-name">{name}</h2>
+          <div className="author-card-meta">
             <p>
               {author.designation && author.company ? (
                 <>
                   {author.designation} at{' '}
-                  <strong className={styles.company}>{author.company}</strong>
+                  <strong className="author-card-company">{author.company}</strong>
                 </>
               ) : (
                 author.designation || author.company || 'Contributor'
@@ -74,13 +73,13 @@ export default function AuthorCard({
             </p>
             {author.linkedInUrl ? (
               <a
-                className={styles.linkedin}
+                className="author-card-linkedin"
                 href={author.linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`View ${name} on LinkedIn`}
               >
-                <span className={styles.linkedinIcon} aria-hidden="true">
+                <span className="author-card-linkedinIcon" aria-hidden="true">
                   in
                 </span>
               </a>
@@ -88,32 +87,37 @@ export default function AuthorCard({
           </div>
         </div>
 
-        <button type="button" className={styles.close} onClick={onClose} aria-label="Close profile">
+        <button
+          type="button"
+          className="author-card-close"
+          onClick={onClose}
+          aria-label="Close profile"
+        >
           <X size={16} aria-hidden="true" />
         </button>
       </header>
 
-      <section className={styles.articles} aria-labelledby="author-card-articles">
-        <h3 id="author-card-articles" className={styles.articlesTitle}>
+      <section className="author-card-articles" aria-labelledby="author-card-articles">
+        <h3 id="author-card-articles" className="author-card-articlesTitle">
           Latest insights
         </h3>
 
         {isLoadingArticles ? (
-          <div className={styles.loadingMessage} role="status" aria-label="Loading articles">
-            <span className={styles.loadingSpinner} aria-hidden="true" />
+          <div className="author-card-loadingMessage" role="status" aria-label="Loading articles">
+            <span className="author-card-loadingSpinner" aria-hidden="true" />
           </div>
         ) : articles.length > 0 ? (
-          <ul className={styles.articleList}>
+          <ul className="author-card-articleList">
             {articles.map((article) => (
               <li key={article.href}>
-                <Link className={styles.post} href={article.href}>
-                  <span className={styles.postContent}>
-                    <strong className={styles.articleName}>{article.title}</strong>
+                <Link className="author-card-post" href={article.href}>
+                  <span className="author-card-postContent">
+                    <strong className="author-card-articleName">{article.title}</strong>
                     {article.publishedAt ? (
-                      <time className={styles.articleDate}>{article.publishedAt}</time>
+                      <time className="author-card-articleDate">{article.publishedAt}</time>
                     ) : null}
                   </span>
-                  <span className={styles.postArrow} aria-hidden="true">
+                  <span className="author-card-postArrow" aria-hidden="true">
                     <ArrowRight size={16} />
                   </span>
                 </Link>
@@ -121,10 +125,10 @@ export default function AuthorCard({
             ))}
           </ul>
         ) : (
-          <p className={styles.emptyMessage}>No articles available yet.</p>
+          <p className="author-card-emptyMessage">No articles available yet.</p>
         )}
 
-        <Link className={styles.allPosts} href={allPostsHref}>
+        <Link className="author-card-allPosts" href={allPostsHref}>
           View all posts <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </section>

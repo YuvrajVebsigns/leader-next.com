@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
@@ -20,7 +20,7 @@ export default function FoundersMessage() {
             <h1 className="founder-eyebrow">Founder’s Message</h1>
             <Link href="/" className="backbutton" aria-label="Back to Home">
               <div className="backbutton-icon" aria-hidden="true">
-                <ArrowUpLeft size={18} />
+                <ArrowLeft size={18} />
               </div>
               <span>Back</span>
             </Link>

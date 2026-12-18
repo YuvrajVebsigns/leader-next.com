@@ -8,31 +8,18 @@ export type WebsiteAuth = {
 
 type WebsiteTokenResponse = {
   token?: string;
+  websiteToken?: string;
   websiteId?: string;
   id?: string;
   website?: {
     id?: string;
     token?: string;
+    websiteToken?: string;
   };
-  data?: {
-    token?: string;
-    websiteId?: string;
-    id?: string;
-    website?: {
-      id?: string;
-      token?: string;
-    };
-    data?: {
-      token?: string;
-      websiteId?: string;
-      id?: string;
-      website?: {
-        id?: string;
-        token?: string;
-      };
-    };
-  };
+  data?: WebsiteTokenResponse;
 };
+
+const pendingWebsiteAuthRequests = new Map<string, Promise<WebsiteAuth>>();
 
 /** Domain registered in the backend for this website (must match admin website). */
 export function getWebsiteDomain(): string {
@@ -97,31 +84,34 @@ export function readStoredWebsiteAuth(domain?: string): WebsiteAuth | null {
   return null;
 }
 
+function findWebsiteAuthValue(
+  response: WebsiteTokenResponse,
+  keys: Array<'token' | 'websiteToken' | 'websiteId' | 'id'>,
+): string | null {
+  const pending: WebsiteTokenResponse[] = [response];
+
+  while (pending.length > 0) {
+    const current = pending.shift();
+    if (!current) continue;
+
+    for (const key of keys) {
+      const value = current[key];
+      if (typeof value === 'string' && value.trim()) return value;
+    }
+
+    if (current.data) pending.push(current.data);
+    if (current.website) pending.push(current.website);
+  }
+
+  return null;
+}
+
 function extractWebsiteToken(response: WebsiteTokenResponse) {
-  return (
-    response.token ??
-    response.data?.token ??
-    response.data?.data?.token ??
-    response.data?.website?.token ??
-    response.data?.data?.website?.token ??
-    response.website?.token ??
-    null
-  );
+  return findWebsiteAuthValue(response, ['token', 'websiteToken']);
 }
 
 function extractWebsiteId(response: WebsiteTokenResponse) {
-  return (
-    response.websiteId ??
-    response.website?.id ??
-    response.data?.website?.id ??
-    response.data?.websiteId ??
-    response.data?.data?.websiteId ??
-    response.data?.data?.website?.id ??
-    response.data?.data?.id ??
-    response.data?.id ??
-    response.id ??
-    null
-  );
+  return findWebsiteAuthValue(response, ['websiteId', 'id']);
 }
 
 export async function ensureWebsiteAuth(domain?: string): Promise<WebsiteAuth> {
@@ -133,7 +123,10 @@ export async function ensureWebsiteAuth(domain?: string): Promise<WebsiteAuth> {
   const stored = readStoredWebsiteAuth(resolvedDomain);
   if (stored) return stored;
 
-  const tokenRes = await apiFetch<WebsiteTokenResponse>(
+  const pendingRequest = pendingWebsiteAuthRequests.get(resolvedDomain);
+  if (pendingRequest) return pendingRequest;
+
+  const authRequest = apiFetch<WebsiteTokenResponse>(
     `/api/v1/website/token?domain=${encodeURIComponent(resolvedDomain)}`,
     {
       method: 'POST',
@@ -143,25 +136,36 @@ export async function ensureWebsiteAuth(domain?: string): Promise<WebsiteAuth> {
         'x-website-domain': resolvedDomain,
       },
       body: JSON.stringify({ domain: resolvedDomain }),
+      cache: 'no-store',
     },
-  );
+  ).then((tokenRes) => {
+    const token = extractWebsiteToken(tokenRes);
+    const websiteId = extractWebsiteId(tokenRes);
 
-  const token = extractWebsiteToken(tokenRes);
-  const websiteId = extractWebsiteId(tokenRes);
+    if (!token || !websiteId) {
+      throw new Error(
+        'Could not obtain website token. Check NEXT_PUBLIC_WEBSITE_DOMAIN and API URL.',
+      );
+    }
 
-  if (!token || !websiteId) {
-    throw new Error(
-      'Could not obtain website token. Check NEXT_PUBLIC_WEBSITE_DOMAIN and API URL.',
-    );
+    const auth: WebsiteAuth = {
+      token,
+      websiteId,
+      domain: resolvedDomain,
+    };
+    window.localStorage.setItem('websiteAuth', JSON.stringify(auth));
+    return auth;
+  });
+
+  pendingWebsiteAuthRequests.set(resolvedDomain, authRequest);
+
+  try {
+    return await authRequest;
+  } finally {
+    if (pendingWebsiteAuthRequests.get(resolvedDomain) === authRequest) {
+      pendingWebsiteAuthRequests.delete(resolvedDomain);
+    }
   }
-
-  const value: WebsiteAuth = {
-    token,
-    websiteId,
-    domain: resolvedDomain,
-  };
-  window.localStorage.setItem('websiteAuth', JSON.stringify(value));
-  return value;
 }
 
 export function buildWebsiteAuthHeaders(auth: WebsiteAuth): Record<string, string> {

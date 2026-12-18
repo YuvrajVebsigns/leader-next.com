@@ -57,6 +57,8 @@ export type NominationResponse = {
 export type NominationStatusResponse = {
   success?: boolean;
   message?: string;
+  isActive?: boolean;
+  nominationActive?: boolean;
   data?: {
     isActive?: boolean;
     nominationActive?: boolean;

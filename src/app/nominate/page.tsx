@@ -915,6 +915,13 @@ export default function NominatePage() {
           >
             Try again
           </button>
+          <button
+            type="button"
+            className="nominate-btn nominate-btn-primary"
+            onClick={() => window.location.reload()}
+          >
+            Reload page
+          </button>
         </section>
       </main>
     );
@@ -1093,6 +1100,7 @@ export default function NominatePage() {
                       <CountryCodeSelect
                         id="nominate-country-code"
                         value={nominatorCountry}
+                        menuPlacement="bottom"
                         disabled={isSubmitting}
                         onChange={(nextCountry) => {
                           setNominatorCountry(nextCountry ?? 'IN');
@@ -1155,6 +1163,7 @@ export default function NominatePage() {
                             ariaLabel="Recommended ICT Vendor by Category"
                             value={c.categoryId}
                             placeholder="Select Category"
+                            menuPlacement="bottom"
                             options={nominationCategories.map((option) => ({
                               value: option.id,
                               label: option.name,
@@ -1179,6 +1188,7 @@ export default function NominatePage() {
                             placeholder={
                               c.categoryId ? 'Select Subcategory' : 'First select a category'
                             }
+                            menuPlacement="bottom"
                             options={
                               c.categoryId
                                 ? nominationSubcategories
@@ -1235,6 +1245,7 @@ export default function NominatePage() {
                           <CountryCodeSelect
                             id={`nominate-vendor-country-code-${idx}`}
                             value={c.countryCode}
+                            menuPlacement="bottom"
                             disabled={isSubmitting}
                             onChange={(nextCountry) => {
                               setCios((prev) =>

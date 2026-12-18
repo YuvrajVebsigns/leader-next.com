@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
-import styles from './CustomDropdown.module.css';
 
 export type CustomDropdownOption = {
   value: string;
@@ -15,7 +15,9 @@ type CustomDropdownProps = {
   value: string;
   options: CustomDropdownOption[];
   placeholder: string;
+  leadingIcon?: ReactNode;
   className?: string;
+  menuPlacement?: 'auto' | 'bottom';
   disabled?: boolean;
   onChange: (value: string) => void;
 };
@@ -26,7 +28,9 @@ export default function CustomDropdown({
   value,
   options,
   placeholder,
+  leadingIcon,
   className,
+  menuPlacement = 'auto',
   disabled = false,
   onChange,
 }: CustomDropdownProps) {
@@ -65,11 +69,13 @@ export default function CustomDropdown({
       const estimatedMenuHeight = Math.min(options.length * 50 + 8, preferredMaxHeight);
       const spaceBelow = Math.max(0, window.innerHeight - bounds.bottom - 8);
       const spaceAbove = Math.max(0, bounds.top - 8);
-      const shouldOpenAbove = spaceBelow < estimatedMenuHeight && spaceAbove > spaceBelow;
+      const shouldOpenAbove =
+        menuPlacement === 'auto' && spaceBelow < estimatedMenuHeight && spaceAbove > spaceBelow;
       const availableHeight = shouldOpenAbove ? spaceAbove : spaceBelow;
+      const minimumHeight = menuPlacement === 'bottom' ? Math.min(180, preferredMaxHeight) : 0;
 
       setIsMenuAbove(shouldOpenAbove);
-      setMenuMaxHeight(Math.min(availableHeight, preferredMaxHeight));
+      setMenuMaxHeight(Math.min(Math.max(availableHeight, minimumHeight), preferredMaxHeight));
     };
 
     updateMenuPosition();
@@ -80,7 +86,7 @@ export default function CustomDropdown({
       window.removeEventListener('resize', updateMenuPosition);
       window.removeEventListener('scroll', updateMenuPosition, true);
     };
-  }, [isOpen, options.length]);
+  }, [isOpen, menuPlacement, options.length]);
 
   useEffect(() => {
     if (isOpen) {
@@ -100,12 +106,12 @@ export default function CustomDropdown({
   };
 
   return (
-    <div className={`${styles.container} ${className ?? ''}`} ref={containerRef}>
+    <div className={`custom-dropdown-container ${className ?? ''}`} ref={containerRef}>
       <button
         ref={triggerRef}
         id={id}
         type="button"
-        className={`${styles.trigger} ${isOpen ? styles.open : ''}`}
+        className={`custom-dropdown-trigger ${isOpen ? 'custom-dropdown-open' : ''}`}
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -119,16 +125,17 @@ export default function CustomDropdown({
           }
         }}
       >
-        <span className={!selectedOption ? styles.placeholder : undefined}>
+        {leadingIcon ? <span className="custom-dropdown-leadingIcon">{leadingIcon}</span> : null}
+        <span className={!selectedOption ? 'custom-dropdown-placeholder' : undefined}>
           {selectedOption?.label ?? placeholder}
         </span>
-        <ChevronDown className={styles.arrow} size={20} aria-hidden="true" />
+        <ChevronDown className="custom-dropdown-arrow" size={20} aria-hidden="true" />
       </button>
 
       {isOpen && (
         <div
           id={menuId}
-          className={`${styles.menu} ${isMenuAbove ? styles.menuAbove : ''}`}
+          className={`custom-dropdown-menu ${isMenuAbove ? 'custom-dropdown-menuAbove' : ''}`}
           style={{ maxHeight: `${menuMaxHeight}px` }}
           role="listbox"
           aria-label={ariaLabel}
@@ -147,7 +154,7 @@ export default function CustomDropdown({
                 type="button"
                 role="option"
                 aria-selected={isSelected}
-                className={`${styles.option} ${isSelected ? styles.selected : ''}`}
+                className={`custom-dropdown-option ${isSelected ? 'custom-dropdown-selected' : ''}`}
                 tabIndex={-1}
                 onClick={() => {
                   onChange(option.value);
