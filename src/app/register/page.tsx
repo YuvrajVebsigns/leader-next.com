@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { Country } from 'react-phone-number-input';
+import BackToHomeButton from '@/components/BackToHomeButton';
 import CountryCodeSelect, { getDialCodeFromCountry } from '@/components/CountryCodeSelect';
 import { submitAttendeeRegistration } from '@/services/attendees.service';
 import {
@@ -359,6 +360,11 @@ export default function RegisterPage() {
             </>
           )}
         </div>
+        {!isEventsLoading ? (
+          <div className="registration-back-row">
+            <BackToHomeButton />
+          </div>
+        ) : null}
       </div>
     </section>
   );

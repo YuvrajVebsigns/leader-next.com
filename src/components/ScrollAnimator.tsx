@@ -5,9 +5,68 @@ import { useEffect } from 'react';
 export default function ScrollAnimator() {
   useEffect(() => {
     const selector = '[data-animate], .animate-on-scroll';
+    const mobileSelector =
+      '[data-mobile-scroll-reveal], main section, main article, main > div, body > section, body > article';
+    const mobileQuery = window.matchMedia('(max-width: 600px)');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const els = Array.from(document.querySelectorAll<HTMLElement>(selector));
 
-    if (!els.length) return;
+    let mobileObserver: IntersectionObserver | null = null;
+    let mobileObserved = new WeakSet<HTMLElement>();
+
+    const clearMobileReveal = () => {
+      mobileObserver?.disconnect();
+      mobileObserver = null;
+
+      document.querySelectorAll<HTMLElement>(mobileSelector).forEach((el) => {
+        el.style.removeProperty('opacity');
+        el.style.removeProperty('transform');
+        el.style.removeProperty('transition');
+      });
+
+      mobileObserved = new WeakSet<HTMLElement>();
+    };
+
+    const observeMobileElement = (el: HTMLElement) => {
+      if (!mobileObserver || mobileObserved.has(el)) return;
+      if (el.matches('main > div') && el.querySelector('section, article')) return;
+
+      mobileObserved.add(el);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      const delay = el.dataset.mobileScrollDelay ?? '0ms';
+      el.style.transition = `opacity 0.65s ease ${delay}, transform 0.65s ease ${delay}`;
+      mobileObserver.observe(el);
+    };
+
+    const initializeMobileReveal = () => {
+      if (!mobileQuery.matches || reducedMotionQuery.matches) return;
+
+      mobileObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const el = entry.target as HTMLElement;
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+            mobileObserver?.unobserve(el);
+          });
+        },
+        { root: null, rootMargin: '0px 0px 120px 0px', threshold: 0 },
+      );
+
+      document.querySelectorAll<HTMLElement>(mobileSelector).forEach(observeMobileElement);
+    };
+
+    const updateMobileReveal = () => {
+      clearMobileReveal();
+      initializeMobileReveal();
+    };
+
+    updateMobileReveal();
+    mobileQuery.addEventListener('change', updateMobileReveal);
+    reducedMotionQuery.addEventListener('change', updateMobileReveal);
 
     const observed = new WeakSet<HTMLElement>();
 
@@ -84,6 +143,9 @@ export default function ScrollAnimator() {
           // also check descendants
           const descendants = Array.from(node.querySelectorAll<HTMLElement>(selector));
           descendants.forEach(observeElement);
+
+          if (node.matches(mobileSelector)) observeMobileElement(node);
+          node.querySelectorAll<HTMLElement>(mobileSelector).forEach(observeMobileElement);
         }
       }
     });
@@ -93,6 +155,9 @@ export default function ScrollAnimator() {
     return () => {
       mo.disconnect();
       observer.disconnect();
+      mobileQuery.removeEventListener('change', updateMobileReveal);
+      reducedMotionQuery.removeEventListener('change', updateMobileReveal);
+      clearMobileReveal();
     };
   }, []);
 

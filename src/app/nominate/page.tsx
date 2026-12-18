@@ -511,8 +511,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import type { Country } from 'react-phone-number-input';
+import BackToHomeButton from '@/components/BackToHomeButton';
 import CountryCodeSelect, { getDialCodeFromCountry } from '@/components/CountryCodeSelect';
 import CustomDropdown from '@/components/CustomDropdown';
 import { MONGODB_ID_REGEX } from '@/constants/nominations.constants';
@@ -892,11 +892,9 @@ export default function NominatePage() {
     return (
       <main className="nominate-page-container">
         <section className="nominate-success-section">
+          <BackToHomeButton className="nominate-status-back-button" />
           <h1>Nominations are closed</h1>
           <p>We are not accepting nominations at this time.</p>
-          <p>
-            <Link href="/">Return to home</Link>
-          </p>
         </section>
       </main>
     );
@@ -906,6 +904,7 @@ export default function NominatePage() {
     return (
       <main className="nominate-page-container">
         <section className="nominate-success-section" role="alert">
+          <BackToHomeButton className="nominate-status-back-button" />
           <h1>Unable to check nomination status</h1>
           <p>{nominationStatusError}</p>
           <button
@@ -931,13 +930,11 @@ export default function NominatePage() {
     return (
       <main className="nominate-page-container">
         <section className="nominate-success-section">
+          <BackToHomeButton className="nominate-status-back-button" />
           <h1>CIO Power List 2026 — Nomination Received</h1>
           <p>
             Thank you. Your nomination has been recorded. You will receive a confirmation email
             shortly and the nominated CIO(s) will be notified as described.
-          </p>
-          <p>
-            <Link href="/">Return to home</Link>
           </p>
         </section>
       </main>
@@ -1302,38 +1299,40 @@ export default function NominatePage() {
                       + Add CIO
                     </button>
                   </div>
+
+                  <div className="nominate-submit-row">
+                    {status && (
+                      <p
+                        className="registration-status"
+                        style={{ marginBottom: '15px', color: 'red' }}
+                        role="alert"
+                        aria-live="polite"
+                      >
+                        {status}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="nominate-btn nominate-btn-primary nominate-submit"
+                      aria-label="Submit nomination"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? 'Submitting...' : 'Submit'}
+                    </button>
+
+                    {/* <small className="nominate-submit-note">
+                      By submitting you agree that nominated CIOs will be contacted. All nominations
+                      are confidential.
+                    </small> */}
+                  </div>
                 </form>
               </div>
             </div>
           </div>
         </div>
-
-        <div className="nominate-submit-row">
-          {status && (
-            <p
-              className="registration-status"
-              style={{ marginBottom: '15px', color: 'red' }}
-              role="alert"
-              aria-live="polite"
-            >
-              {status}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            form="nominate-form"
-            className="nominate-btn nominate-btn-primary nominate-submit"
-            aria-label="Submit nomination"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Submitting...' : 'Submit'}
-          </button>
-
-          {/* <small className="nominate-submit-note">
-            By submitting you agree that nominated CIOs will be contacted. All nominations are
-            confidential.
-          </small> */}
+        <div className="nominate-form-back-row">
+          <BackToHomeButton />
         </div>
       </section>
     </main>

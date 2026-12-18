@@ -188,7 +188,7 @@ export default function BlogsSection() {
   return (
     <section className="blogs-section">
       <div className="blogs-container">
-        <div className="blogs-heading">
+        <div className="blogs-heading" data-mobile-scroll-reveal>
           <span className="blogs-subtitle">
             <Image
               src="/assets/icon.png"
@@ -255,7 +255,7 @@ export default function BlogsSection() {
           })}
         </div>
 
-        <div className="blogs-more">
+        <div className="blogs-more" data-mobile-scroll-reveal>
           <Link href="/blog" className="blogs-more-btn" scroll={false}>
             <span>More Blogs </span>
 

@@ -1848,6 +1848,10 @@ main {
     display: none;
   }
 
+  .navbar-container > .footer-logo1 {
+    transform: translateX(0);
+  }
+
   .navbar-actions {
     gap: 8px;
   }
@@ -2604,8 +2608,8 @@ main {
   }
 
   .hero-image-only {
-    min-height: calc(350px - 4cm);
-    height: calc(350px - 4cm);
+    min-height: calc(350px - 3cm);
+    height: calc(350px - 3cm);
     border-radius: 10px;
   }
 
@@ -2618,8 +2622,8 @@ main {
 
 @media (max-width: 480px) {
   .hero-image-only {
-    min-height: calc(280px - 4cm);
-    height: calc(280px - 4cm);
+    min-height: calc(280px - 3cm);
+    height: calc(280px - 3cm);
   }
 }
 
@@ -3310,6 +3314,31 @@ main {
     gap: 45px;
   }
 
+  .founder-message-section:not(.founder-message-detail) .founder-message-container {
+    row-gap: 0;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-content {
+    display: contents;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-eyebrow {
+    order: 0;
+    margin-bottom: 0;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-image-wrapper {
+    order: 1;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-description {
+    order: 2;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-author {
+    order: 3;
+  }
+
   .founder-eyebrow {
     font-size: 11px;
     letter-spacing: 1.5px;
@@ -3345,15 +3374,30 @@ main {
     flex-direction: column;
   }
 
+  .founder-message-section:not(.founder-message-detail) .founder-author {
+    align-items: center;
+    width: 100%;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-author > div {
+    text-align: center;
+  }
+
+  .founder-message-section:not(.founder-message-detail) .founder-name-line {
+    justify-content: center;
+  }
+
   .founder-btn {
     width: 100%;
   }
 
   .founder-message-section:not(.founder-message-detail) .founder-btn {
+    position: relative;
+    top: -1cm;
     width: fit-content;
     max-width: 100%;
     min-height: 44px;
-    align-self: flex-start;
+    align-self: center;
     gap: 10px;
     padding: 0 16px;
     font-size: 13px;
@@ -10033,6 +10077,14 @@ main {
   z-index: 2;
 }
 
+.registration-back-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 1cm auto 0;
+}
+
 .registration-wrapper {
   width: 100%;
   max-width: 800px;
@@ -10396,6 +10448,38 @@ main {
   position: relative;
   z-index: 2;
   margin-top: 20px;
+}
+
+.nominate-form-back-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.nominate-form-back-row .backbutton {
+  position: relative;
+  left: 2.5cm;
+}
+
+.nominate-page-container .backbutton:hover .backbutton-icon {
+  transform: none;
+}
+
+.registration-back-row .backbutton:hover .backbutton-icon {
+  transform: none;
+}
+
+.nominate-success-section > .nominate-status-back-button {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 20px;
+}
+
+.nomination-status-loader > .nomination-status-back-button {
+  width: fit-content;
+  margin-bottom: 12px;
 }
 
 /* =========================================
@@ -10856,6 +10940,16 @@ main {
     min-height: auto;
   }
 
+  .nominate-page-container[aria-busy='true'] {
+    min-height: 100vh;
+  }
+
+  .nominate-page-container[aria-busy='true'] .nomination-status-loader {
+    width: 100%;
+    min-height: 420px;
+    justify-content: center;
+  }
+
   .nominate-page-content {
     width: 100%;
     margin-top: 0;
@@ -10886,6 +10980,15 @@ main {
     width: 100%;
     margin-top: 20px;
     transform: translateY(1cm);
+  }
+
+  .nominate-form-back-row {
+    margin-top: 0.5cm;
+    transform: translateY(1cm);
+  }
+
+  .nominate-form-back-row .backbutton {
+    left: 0;
   }
 
   .nominate-card {
@@ -10945,7 +11048,6 @@ main {
     width: 100%;
     margin-top: 28px;
     align-items: stretch;
-    transform: translateY(1cm);
   }
 
   .nominate-submit-note {
@@ -13194,6 +13296,22 @@ s .dialogues-badge-mark {
     padding-bottom: 28px;
   }
 
+  .footer-logo {
+    left: 0.3cm;
+  }
+
+  .footer-services,
+  .footer-resources {
+    position: relative;
+    left: 0.5cm;
+  }
+
+  .footer-subscribe-widget .footer-title,
+  .footer-subscribe-widget .footer-subscribe {
+    position: relative;
+    left: 0.8cm;
+  }
+
   .footer-logo img {
     width: 228px;
   }
@@ -13236,6 +13354,14 @@ s .dialogues-badge-mark {
     padding-top: 28px;
   }
 
+  .footer-services {
+    left: 0.75cm;
+  }
+
+  .footer-resources {
+    left: 0.25cm;
+  }
+
   .footer-container {
     padding: 0 18px;
   }
@@ -13246,7 +13372,7 @@ s .dialogues-badge-mark {
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 28px 16px;
+    gap: 28px 8px;
   }
 
   .footer-brand {
@@ -13286,21 +13412,31 @@ s .dialogues-badge-mark {
   }
 
   .footer-contact {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
   }
 
   .footer-contact-item {
-    width: min(100%, 260px);
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
     box-sizing: border-box;
     justify-content: flex-start;
     text-align: left;
+    gap: 5px;
+  }
+
+  .footer-contact-icon {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
   }
 
   .footer-contact-text {
     min-width: 0;
-    font-size: 12px;
+    font-size: clamp(8px, 2.2vw, 10px);
     overflow-wrap: anywhere;
   }
 
@@ -15179,6 +15315,10 @@ s .dialogues-badge-mark {
   padding: 120px 20px 0;
   background: linear-gradient(180deg, #ffffff, #fff8f8);
   color: #111;
+}
+
+.jury-page > .winners-detail-card h1 {
+  text-transform: uppercase;
 }
 
 .jury-container {

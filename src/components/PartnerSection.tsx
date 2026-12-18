@@ -38,11 +38,11 @@ export default function PartnerSection() {
   return (
     <section className="partners-section" aria-labelledby="partner-heading">
       <div className="partners-container leadernext-about-container">
-        <div className="leadernext-about-header">
+        <div className="leadernext-about-header" data-mobile-scroll-reveal>
           <span className="leadernext-eyebrow">PARTNER</span>
         </div>
 
-        <div className="leadernext-content-card">
+        <div className="leadernext-content-card" data-mobile-scroll-reveal>
           <h2 id="partner-heading">Why Partner?</h2>
           <p>
             LeaderNext is the quintessential platform that unites the most esteemed senior IT &
@@ -83,7 +83,7 @@ export default function PartnerSection() {
 
         <div className="leadernext-feature-grid">
           {partnerBenefits.map(({ title, description, image, hoverImage }) => (
-            <article className="leadernext-feature-card" key={title}>
+            <article className="leadernext-feature-card" key={title} data-mobile-scroll-reveal>
               <div className="leadernext-icon-box">
                 <Image
                   src={image}

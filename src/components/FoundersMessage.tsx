@@ -16,13 +16,15 @@ export default function FoundersMessage() {
     <section ref={sectionRef} className="founder-message-section">
       <div className="founder-message-container">
         <div className="founder-content">
-          <span className="founder-eyebrow">Founder’s Message</span>
+          <span className="founder-eyebrow" data-mobile-scroll-reveal>
+            Founder’s Message
+          </span>
 
           {/* <h2 className="founder-title">
             Building connections in a <span>digital world.</span>
           </h2> */}
 
-          <p className="founder-description">
+          <p className="founder-description" data-mobile-scroll-reveal>
             The future technology leaders are poised to revolutionize the business world like never
             before. With their visionary approach and deep understanding of the evolving technology
             landscape, they will be the architects of transformative change. Hand in hand with
@@ -43,7 +45,7 @@ export default function FoundersMessage() {
             </p>
           </div> */}
 
-          <div className="founder-author">
+          <div className="founder-author" data-mobile-scroll-reveal>
             <div>
               <div className="founder-name-line">
                 <h3>Anoop Mathur</h3>
@@ -73,7 +75,7 @@ export default function FoundersMessage() {
           </div>
         </div>
 
-        <div className="founder-image-wrapper">
+        <div className="founder-image-wrapper" data-mobile-scroll-reveal>
           <div className="founder-image-frame">
             <Image
               src="/assets/team/AnoopMathur.png"

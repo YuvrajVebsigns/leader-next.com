@@ -78,6 +78,16 @@ export default function Navbar() {
     }, 140);
   };
 
+  const handleDropdownMouseEnter = (dropdown: DropdownName) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    openDropdownMenu(dropdown);
+  };
+
+  const handleDropdownMouseLeave = (dropdown: DropdownName) => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    closeDropdownMenu(dropdown);
+  };
+
   const toggleDropdownMenu = (dropdown: DropdownName, event: MouseEvent<HTMLButtonElement>) => {
     if (dropdownCloseTimer.current) clearTimeout(dropdownCloseTimer.current);
     dropdownCloseTimer.current = null;
@@ -200,8 +210,8 @@ export default function Navbar() {
 
           <div
             className={`nav-dropdown ${openDropdown === 'about' ? 'open' : ''}`}
-            onMouseEnter={() => openDropdownMenu('about')}
-            onMouseLeave={() => closeDropdownMenu('about')}
+            onMouseEnter={() => handleDropdownMouseEnter('about')}
+            onMouseLeave={() => handleDropdownMouseLeave('about')}
           >
             <button
               type="button"
@@ -216,8 +226,8 @@ export default function Navbar() {
             {openDropdown === 'about' && (
               <div
                 className="mega-panel about-dropdown-panel"
-                onMouseEnter={() => openDropdownMenu('about')}
-                onMouseLeave={() => closeDropdownMenu('about')}
+                onMouseEnter={() => handleDropdownMouseEnter('about')}
+                onMouseLeave={() => handleDropdownMouseLeave('about')}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
@@ -251,8 +261,8 @@ export default function Navbar() {
 
           <div
             className={`nav-dropdown ${openDropdown === 'partners' ? 'open' : ''}`}
-            onMouseEnter={() => openDropdownMenu('partners')}
-            onMouseLeave={() => closeDropdownMenu('partners')}
+            onMouseEnter={() => handleDropdownMouseEnter('partners')}
+            onMouseLeave={() => handleDropdownMouseLeave('partners')}
           >
             <button
               type="button"
@@ -267,8 +277,8 @@ export default function Navbar() {
             {openDropdown === 'partners' && (
               <div
                 className="mega-panel"
-                onMouseEnter={() => openDropdownMenu('partners')}
-                onMouseLeave={() => closeDropdownMenu('partners')}
+                onMouseEnter={() => handleDropdownMouseEnter('partners')}
+                onMouseLeave={() => handleDropdownMouseLeave('partners')}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
@@ -310,8 +320,8 @@ export default function Navbar() {
 
           <div
             className={`nav-dropdown ${openDropdown === 'winners' ? 'open' : ''}`}
-            onMouseEnter={() => openDropdownMenu('winners')}
-            onMouseLeave={() => closeDropdownMenu('winners')}
+            onMouseEnter={() => handleDropdownMouseEnter('winners')}
+            onMouseLeave={() => handleDropdownMouseLeave('winners')}
           >
             <button
               type="button"
@@ -326,8 +336,8 @@ export default function Navbar() {
             {openDropdown === 'winners' && (
               <div
                 className="mega-panel"
-                onMouseEnter={() => openDropdownMenu('winners')}
-                onMouseLeave={() => closeDropdownMenu('winners')}
+                onMouseEnter={() => handleDropdownMouseEnter('winners')}
+                onMouseLeave={() => handleDropdownMouseLeave('winners')}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
@@ -369,8 +379,8 @@ export default function Navbar() {
           </div>
           <div
             className={`nav-dropdown ${openDropdown === 'speakers' ? 'open' : ''}`}
-            onMouseEnter={() => openDropdownMenu('speakers')}
-            onMouseLeave={() => closeDropdownMenu('speakers')}
+            onMouseEnter={() => handleDropdownMouseEnter('speakers')}
+            onMouseLeave={() => handleDropdownMouseLeave('speakers')}
           >
             <button
               type="button"
@@ -385,8 +395,8 @@ export default function Navbar() {
             {openDropdown === 'speakers' && (
               <div
                 className="mega-panel"
-                onMouseEnter={() => openDropdownMenu('speakers')}
-                onMouseLeave={() => closeDropdownMenu('speakers')}
+                onMouseEnter={() => handleDropdownMouseEnter('speakers')}
+                onMouseLeave={() => handleDropdownMouseLeave('speakers')}
               >
                 <div className="mega-inner">
                   <div className="mega-column">
@@ -429,8 +439,8 @@ export default function Navbar() {
           {juryLinks.length > 0 ? (
             <div
               className={`nav-dropdown ${openDropdown === 'jury' ? 'open' : ''}`}
-              onMouseEnter={() => openDropdownMenu('jury')}
-              onMouseLeave={() => closeDropdownMenu('jury')}
+              onMouseEnter={() => handleDropdownMouseEnter('jury')}
+              onMouseLeave={() => handleDropdownMouseLeave('jury')}
             >
               <button
                 type="button"
@@ -444,8 +454,8 @@ export default function Navbar() {
               {openDropdown === 'jury' && (
                 <div
                   className="mega-panel"
-                  onMouseEnter={() => openDropdownMenu('jury')}
-                  onMouseLeave={() => closeDropdownMenu('jury')}
+                  onMouseEnter={() => handleDropdownMouseEnter('jury')}
+                  onMouseLeave={() => handleDropdownMouseLeave('jury')}
                 >
                   <div className="mega-inner">
                     <div className="mega-column">

@@ -74,7 +74,7 @@ export default function ProjectsSection() {
           </h2> */}
         </div>
 
-        <div className="project-top-bar">
+        <div className="project-top-bar" data-mobile-scroll-reveal>
           <h6 className="project-subtitle">⬢ Custom Events</h6>
 
           <Link href="/events" className="talk-btn" scroll={false}>

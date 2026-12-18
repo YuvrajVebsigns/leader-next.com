@@ -130,7 +130,7 @@ export default function Footer() {
                 COLUMN 2 - SERVICES
             ========================================= */}
 
-            <div className="footer-widget">
+            <div className="footer-widget footer-services">
               <h4 className="footer-title">Services</h4>
 
               <ul className="footer-links">
@@ -166,7 +166,7 @@ export default function Footer() {
                 COLUMN 3 - RESOURCES
             ========================================= */}
 
-            <div className="footer-widget">
+            <div className="footer-widget footer-resources">
               <h4 className="footer-title">Resources</h4>
 
               <ul className="footer-links">
@@ -193,7 +193,7 @@ export default function Footer() {
                 COLUMN 4 - SUBSCRIBE
             ========================================= */}
 
-            <div className="footer-widget">
+            <div className="footer-widget footer-subscribe-widget">
               <h4 className="footer-title">Subscribe</h4>
 
               <form className="footer-subscribe" onSubmit={handleSubscribe} noValidate>

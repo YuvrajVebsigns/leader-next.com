@@ -39,7 +39,7 @@ export default function AboutUsSection() {
       <div className="leadernext-about-bg" />
 
       <div className="leadernext-about-container">
-        <div className="leadernext-about-header">
+        <div className="leadernext-about-header" data-mobile-scroll-reveal>
           <span className="leadernext-eyebrow">ABOUT</span>
           {/* <h2>
             LeaderNext 2026
@@ -47,7 +47,7 @@ export default function AboutUsSection() {
           </h2> */}
         </div>
 
-        <div className="leadernext-content-card">
+        <div className="leadernext-content-card" data-mobile-scroll-reveal>
           <p>
             LeaderNext envisages fostering innovation, mentoring, and continuous learning for senior
             ICT & digital executives who have the potential to progress to the C-Suite. This
@@ -71,8 +71,13 @@ export default function AboutUsSection() {
         </div>
 
         <div className="leadernext-feature-grid">
-          {items.map((item) => (
-            <div className="leadernext-feature-card" key={item.description}>
+          {items.map((item, index) => (
+            <div
+              className="leadernext-feature-card"
+              key={item.description}
+              data-mobile-scroll-reveal
+              data-mobile-scroll-delay={`${index * 100}ms`}
+            >
               {/* <div className="leadernext-feature-number">
                 {String(index + 1).padStart(2, '0')}
               </div> */}
