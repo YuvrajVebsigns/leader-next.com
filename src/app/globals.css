@@ -12706,6 +12706,9 @@ s .dialogues-badge-mark {
 }
 
 .footer-logo {
+  position: relative;
+  left: -1cm;
+  top: 1cm;
   display: inline-flex;
   align-items: center;
   margin: 0;
@@ -12719,7 +12722,7 @@ s .dialogues-badge-mark {
 
 .footer-logo img {
   display: block;
-  width: 230px;
+  width: 276px;
   max-width: 100%;
   height: auto;
   object-fit: contain;
@@ -13072,7 +13075,7 @@ s .dialogues-badge-mark {
 }
 
 .footer-contact-item:hover .footer-contact-icon {
-  background: #e8b52f;
+  background: #fff;
   transform: translateY(-2px);
 }
 
@@ -13083,7 +13086,7 @@ s .dialogues-badge-mark {
 }
 
 .footer-contact-item:hover .footer-contact-text {
-  color: #ffe08a;
+  color: #fff;
 }
 
 /* SOCIAL ICONS */
@@ -13110,8 +13113,8 @@ s .dialogues-badge-mark {
 }
 
 .footer-socials a:hover {
-  border-color: #e8b52f;
-  background: #e8b52f;
+  border-color: #fff;
+  background: #fff;
   color: #5d0000;
   transform: translateY(-3px) scale(1.06);
 }
@@ -13192,7 +13195,7 @@ s .dialogues-badge-mark {
   }
 
   .footer-logo img {
-    width: 190px;
+    width: 228px;
   }
 
   .footer-title {
@@ -13251,7 +13254,7 @@ s .dialogues-badge-mark {
   }
 
   .footer-logo img {
-    width: 180px;
+    width: 216px;
   }
 
   .footer-title {
