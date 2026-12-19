@@ -175,7 +175,12 @@ export default function Footer() {
                 </li> */}
 
                 <li>
-                  <Link href="/events">Event</Link>
+                  <Link
+                    href="/events"
+                    onClick={() => window.scrollTo({ top: 0, left: 0, behavior: 'auto' })}
+                  >
+                    Event
+                  </Link>
                 </li>
                 <li>
                   <Link href="/partners/partner-2025">Partners</Link>
