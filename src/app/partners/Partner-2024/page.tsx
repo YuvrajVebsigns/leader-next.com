@@ -8,9 +8,9 @@ export default function Partners2024() {
   return (
     <main className="partners-page">
       <PageHeroCard
-        kicker="Partners 2024"
-        title="Our Strategic Partners 2024"
-        description="Honouring the partners who contributed to strengthening the 2024 edition with their support, credibility, and industry leadership."
+        kicker="Partners"
+        title="Partners 2024"
+        // description="Honouring the partners who contributed to strengthening the 2024 edition with their support, credibility, and industry leadership."
       />
 
       <section className="partners-section">

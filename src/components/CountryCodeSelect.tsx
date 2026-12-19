@@ -57,6 +57,8 @@ export default function CountryCodeSelect({
       id={dropdownId}
       ariaLabel="Select country code"
       className="custom-dropdown-countryCode"
+      searchable
+      searchInputVisible={false}
       value={value ?? ''}
       options={options.map(({ country, label }) => ({ value: country, label }))}
       placeholder="Select country code"

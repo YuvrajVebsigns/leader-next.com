@@ -455,10 +455,11 @@ export default function EventDetailsPage() {
 
           <div className="event-details-backbar">
             <Link href="/events" className="backbutton" aria-label="Back to events">
-              <span>Back</span>
-              <span className="talk-btn-icon">
-                <ArrowUpRight size={18} />
-              </span>
+              <div className="backbutton-icon">
+                <ArrowUpLeft size={18} />
+              </div>
+
+              <span>Back to Events</span>
             </Link>
 
             <Link

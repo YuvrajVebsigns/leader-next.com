@@ -59,7 +59,7 @@ export default function FoundersMessage() {
                   <FaLinkedinIn size={15} />
                 </a>
               </div>
-              <span>Founder, CORE MEDIA</span>
+              <span className="founder-designation">Founder, CORE MEDIA</span>
             </div>
 
             {/* <Link href="/#contact-section" className="founder-btn">

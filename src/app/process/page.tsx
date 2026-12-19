@@ -25,11 +25,20 @@ const eligibility = [
 export default function ProcessPage() {
   return (
     <main className="process-page">
-      <PageHeroCard
-        kicker="Process"
-        title="LeaderNext Award Selection Process"
-        description="LeaderNext is a transformative and influential platform dedicated to honouring the brightest technology minds of our nation who are poised to take on CXOs role in the future."
-      />
+      <PageHeroCard kicker="Process" title="LeaderNext Award Selection Process" />
+
+      {/* <section className="process-section process-intro-section">
+        <div className="process-container">
+          <div className="process-card process-intro-card">
+            <Award className="process-icon" size={38} aria-hidden="true" />
+            <p>
+              LeaderNext is a transformative and influential platform dedicated to honouring the
+              brightest technology minds of our nation who are poised to take on CXOs role in the
+              future.
+            </p>
+          </div>
+        </div>
+      </section> */}
 
       <section className="process-section">
         <div className="process-container process-grid">
@@ -37,6 +46,10 @@ export default function ProcessPage() {
             <Award className="process-icon" size={38} />
             <h2>About LeaderNext</h2>
             <p>
+              LeaderNext is a transformative and influential platform dedicated to honouring the
+              brightest technology minds of our nation who are poised to take on CXOs role in the
+              future.
+              <br />
               India’s leading CIOs and Business Leaders play the lead role in the selection of the
               LeaderNext award winners. The LeaderNext jury members cumulatively represent rich
               leadership experience backed with technical and digital expertise and are entrusted to

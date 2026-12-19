@@ -353,7 +353,7 @@ export default function RegisterPage() {
                       !selectedEvent
                     }
                   >
-                    {loading ? 'Submitting...' : 'Submit Registration'}
+                    {loading ? 'Submitting...' : 'Submit'}
                   </button>
                 </div>
               </form>

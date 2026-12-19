@@ -18,15 +18,17 @@ const terms = [
 export default function TermsAndConditionsPage() {
   return (
     <main className="cookie-policy-page terms-page">
-      <section className="cookie-policy-hero">
+      {/* <section className="cookie-policy-hero">
         <div className="cookie-policy-header">
-          <p className="cookie-policy-kicker">Terms and Conditions</p>
           <h1>Terms and Conditions</h1>
         </div>
-      </section>
-
+      </section> */}
+      <br />
+      <br />
+      <br />
       <section className="cookie-policy-content">
         <div className="cookie-policy-section">
+          <h1>Terms and Conditions</h1>
           <ul className="terms-and-conditions-list">
             {terms.map((term) => (
               <li key={term}>{term}</li>
@@ -34,7 +36,7 @@ export default function TermsAndConditionsPage() {
           </ul>
         </div>
 
-        <div className="cookie-policy-actions">
+        <div className="cookie-policy-actions terms-page-actions">
           <Link href="/" className="btn btn-primary">
             Back to home
           </Link>

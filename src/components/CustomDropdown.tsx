@@ -17,6 +17,8 @@ type CustomDropdownProps = {
   placeholder: string;
   leadingIcon?: ReactNode;
   className?: string;
+  searchable?: boolean;
+  searchInputVisible?: boolean;
   menuPlacement?: 'auto' | 'bottom';
   disabled?: boolean;
   onChange: (value: string) => void;
@@ -30,18 +32,30 @@ export default function CustomDropdown({
   placeholder,
   leadingIcon,
   className,
+  searchable = false,
+  searchInputVisible = true,
   menuPlacement = 'auto',
   disabled = false,
   onChange,
 }: CustomDropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [searchQuery, setSearchQuery] = useState('');
   const [isMenuAbove, setIsMenuAbove] = useState(false);
   const [menuMaxHeight, setMenuMaxHeight] = useState(300);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const selectedOption = options.find((option) => option.value === value);
+  const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
+  const visibleOptions = searchable
+    ? options.filter(
+        (option) =>
+          option.label.toLocaleLowerCase().includes(normalizedQuery) ||
+          option.value.toLocaleLowerCase().includes(normalizedQuery),
+      )
+    : options;
   const menuId = `${id}-options`;
 
   useEffect(() => {
@@ -89,24 +103,39 @@ export default function CustomDropdown({
   }, [isOpen, menuPlacement, options.length]);
 
   useEffect(() => {
-    if (isOpen) {
-      optionRefs.current[activeIndex]?.focus();
+    if (!isOpen) return;
+
+    if (
+      searchable &&
+      (document.activeElement === triggerRef.current ||
+        document.activeElement === searchInputRef.current)
+    ) {
+      searchInputRef.current?.focus();
+      return;
     }
-  }, [activeIndex, isOpen]);
+
+    optionRefs.current[activeIndex]?.focus();
+  }, [activeIndex, isOpen, searchable]);
 
   const openMenu = () => {
     if (disabled || options.length === 0) return;
     const selectedIndex = options.findIndex((option) => option.value === value);
     setActiveIndex(selectedIndex >= 0 ? selectedIndex : 0);
+    setSearchQuery('');
     setIsOpen(true);
   };
 
   const moveActiveOption = (nextIndex: number) => {
-    setActiveIndex((nextIndex + options.length) % options.length);
+    setActiveIndex((nextIndex + visibleOptions.length) % visibleOptions.length);
   };
 
   return (
-    <div className={`custom-dropdown-container ${className ?? ''}`} ref={containerRef}>
+    <div
+      className={`custom-dropdown-container ${className ?? ''} ${
+        isOpen ? 'custom-dropdown-container-open' : ''
+      }`}
+      ref={containerRef}
+    >
       <button
         ref={triggerRef}
         id={id}
@@ -134,57 +163,97 @@ export default function CustomDropdown({
 
       {isOpen && (
         <div
-          id={menuId}
           className={`custom-dropdown-menu ${isMenuAbove ? 'custom-dropdown-menuAbove' : ''}`}
           style={{ maxHeight: `${menuMaxHeight}px` }}
-          role="listbox"
-          aria-label={ariaLabel}
-          aria-activedescendant={`${menuId}-option-${activeIndex}`}
         >
-          {options.map((option, index) => {
-            const isSelected = option.value === value;
-
-            return (
-              <button
-                key={option.value}
-                ref={(element) => {
-                  optionRefs.current[index] = element;
-                }}
-                id={`${menuId}-option-${index}`}
-                type="button"
-                role="option"
-                aria-selected={isSelected}
-                className={`custom-dropdown-option ${isSelected ? 'custom-dropdown-selected' : ''}`}
-                tabIndex={-1}
-                onClick={() => {
-                  onChange(option.value);
+          {searchable && (
+            <input
+              ref={searchInputRef}
+              type="search"
+              className={`custom-dropdown-search ${
+                searchInputVisible ? '' : 'custom-dropdown-search-hidden'
+              }`}
+              value={searchQuery}
+              placeholder="Search country or calling code"
+              aria-label="Search country or calling code"
+              onChange={(event) => {
+                setSearchQuery(event.target.value);
+                setActiveIndex(0);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'ArrowDown' && visibleOptions.length > 0) {
+                  event.preventDefault();
+                  setActiveIndex(0);
+                  optionRefs.current[0]?.focus();
+                } else if (event.key === 'Escape') {
+                  event.preventDefault();
                   setIsOpen(false);
                   triggerRef.current?.focus();
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'ArrowDown') {
-                    event.preventDefault();
-                    moveActiveOption(index + 1);
-                  } else if (event.key === 'ArrowUp') {
-                    event.preventDefault();
-                    moveActiveOption(index - 1);
-                  } else if (event.key === 'Home') {
-                    event.preventDefault();
-                    setActiveIndex(0);
-                  } else if (event.key === 'End') {
-                    event.preventDefault();
-                    setActiveIndex(options.length - 1);
-                  } else if (event.key === 'Escape') {
-                    event.preventDefault();
+                }
+              }}
+            />
+          )}
+          <div
+            id={menuId}
+            className={searchable ? 'custom-dropdown-options' : undefined}
+            role="listbox"
+            aria-label={ariaLabel}
+            aria-activedescendant={
+              searchable || visibleOptions.length === 0
+                ? undefined
+                : `${menuId}-option-${activeIndex}`
+            }
+          >
+            {visibleOptions.map((option, index) => {
+              const isSelected = option.value === value;
+
+              return (
+                <button
+                  key={option.value}
+                  ref={(element) => {
+                    optionRefs.current[index] = element;
+                  }}
+                  id={`${menuId}-option-${index}`}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  className={`custom-dropdown-option ${isSelected ? 'custom-dropdown-selected' : ''}`}
+                  tabIndex={-1}
+                  onClick={() => {
+                    onChange(option.value);
                     setIsOpen(false);
                     triggerRef.current?.focus();
-                  }
-                }}
-              >
-                {option.label}
-              </button>
-            );
-          })}
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'ArrowDown') {
+                      event.preventDefault();
+                      moveActiveOption(index + 1);
+                    } else if (event.key === 'ArrowUp') {
+                      event.preventDefault();
+                      moveActiveOption(index - 1);
+                    } else if (event.key === 'Home') {
+                      event.preventDefault();
+                      setActiveIndex(0);
+                    } else if (event.key === 'End') {
+                      event.preventDefault();
+                      setActiveIndex(visibleOptions.length - 1);
+                    } else if (event.key === 'Escape') {
+                      event.preventDefault();
+                      setIsOpen(false);
+                      triggerRef.current?.focus();
+                    }
+                  }}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+          {searchable && visibleOptions.length === 0 && (
+            <div className="custom-dropdown-no-results" role="status">
+              No matching countries found
+            </div>
+          )}
         </div>
       )}
     </div>

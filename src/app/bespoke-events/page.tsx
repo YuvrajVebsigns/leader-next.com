@@ -28,7 +28,7 @@ export default function BespokeEventsPage() {
         <div className="bespoke-events-container">
           <div className="bespoke-events-row">
             <div className="bespoke-events-content">
-              <h2>Custom Events</h2>
+              <h2>Events</h2>
 
               <p>
                 In today&apos;s highly competitive and rapidly evolving business environment,

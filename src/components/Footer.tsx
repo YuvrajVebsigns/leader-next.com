@@ -8,9 +8,9 @@ import { FaFacebookF, FaInstagram, FaLinkedinIn, FaXTwitter } from 'react-icons/
 
 import { subscribeWebsiteEmail } from '@/services/subscribes.service';
 
-// function getGmailComposeUrl(email: string) {
-//   return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
-// }
+function getGmailComposeUrl(email: string) {
+  return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+}
 
 export default function Footer() {
   const [subscribeEmail, setSubscribeEmail] = useState('');
@@ -271,18 +271,13 @@ export default function Footer() {
                 </div>
               )}
 
-              <br />
-
-              {/* =========================================
-                  OFFICE
-              ========================================= */}
-              {/* 
-              <h2 className="footer-description1">Office Address</h2>
-
+              <h4 className="footer-title footer-description1">Office Address</h4>
               <p className="footer-description">
+                <strong>Centre of Recognition &amp; Excellence</strong>
+                <br />
                 Units Nos. 3037 – A1 Wing, 3rd Floor, Oberoi Garden Estate, Near Chandivali Studio,
                 Andheri (East), Mumbai – 400072, INDIA
-              </p> */}
+              </p>
 
               {/*
               <label className="footer-checkbox">
@@ -320,7 +315,12 @@ export default function Footer() {
               <span className="footer-contact-text">+91 7506035537</span>
             </a>
 
-            <a href="mailto:contact@core-mediagroup.com" className="footer-contact-item">
+            <a
+              href={getGmailComposeUrl('contact@core-mediagroup.com')}
+              className="footer-contact-item"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="footer-contact-icon">
                 <Mail size={15} />
               </span>

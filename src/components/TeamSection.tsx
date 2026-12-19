@@ -8,7 +8,7 @@ export default function TeamSection() {
   const teamMembers = [
     {
       name: 'Anoop Mathur',
-      role: 'Founder',
+      role: 'Founder, CORE MEDIA',
       image: '/assets/team/Anoop-Mathur.png',
       linkedin: 'https://www.linkedin.com/in/mathuranoop',
     },
