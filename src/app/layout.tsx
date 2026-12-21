@@ -8,6 +8,7 @@ import ScrollProgress from '@/components/ScrollProgress';
 import ScrollAnimator from '@/components/ScrollAnimator';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
+import ChatbotWidget from '@/components/ChatbotWidget';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -39,6 +40,7 @@ export default function RootLayout({
           <CookieConsent />
         </QueryProvider>
         <Footer />
+        <ChatbotWidget />
       </body>
     </html>
   );
