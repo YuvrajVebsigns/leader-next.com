@@ -191,10 +191,29 @@ export default function BlogPage() {
   useLayoutEffect(() => {
     const root = document.documentElement;
     const previousScrollBehavior = root.style.scrollBehavior;
+    const previousScrollRestoration = window.history.scrollRestoration;
 
     root.style.scrollBehavior = 'auto';
-    window.scrollTo(0, 0);
-    root.style.scrollBehavior = previousScrollBehavior;
+    window.history.scrollRestoration = 'manual';
+
+    const resetScrollPosition = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    };
+
+    resetScrollPosition();
+    const firstFrame = window.requestAnimationFrame(resetScrollPosition);
+    const secondFrame = window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(resetScrollPosition);
+    });
+    const fallbackTimeout = window.setTimeout(resetScrollPosition, 50);
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+      window.clearTimeout(fallbackTimeout);
+      root.style.scrollBehavior = previousScrollBehavior;
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
   }, []);
 
   const heroMediaRef = useScrollAnimation<HTMLDivElement>({

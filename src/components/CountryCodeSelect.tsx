@@ -11,6 +11,8 @@ type CountryCodeSelectProps = {
   disabled?: boolean;
   id?: string;
   menuPlacement?: 'auto' | 'bottom';
+  searchInputVisible?: boolean;
+  searchMatchMode?: 'contains' | 'startsWith';
 };
 
 export function getDialCodeFromCountry(country: Country | undefined): string {
@@ -28,6 +30,8 @@ export default function CountryCodeSelect({
   disabled,
   id,
   menuPlacement,
+  searchInputVisible = false,
+  searchMatchMode = 'contains',
 }: CountryCodeSelectProps) {
   const generatedId = useId();
   const dropdownId = id ?? generatedId;
@@ -58,7 +62,10 @@ export default function CountryCodeSelect({
       ariaLabel="Select country code"
       className="custom-dropdown-countryCode"
       searchable
-      searchInputVisible={false}
+      searchInputVisible={searchInputVisible}
+      searchMatchMode={searchMatchMode}
+      searchPlaceholder="Search country or calling code"
+      searchAriaLabel="Search country or calling code"
       value={value ?? ''}
       options={options.map(({ country, label }) => ({ value: country, label }))}
       placeholder="Select country code"

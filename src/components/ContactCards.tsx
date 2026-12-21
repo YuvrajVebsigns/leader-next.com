@@ -1,4 +1,4 @@
-import { ArrowUpRight, Handshake, Mail, Phone } from 'lucide-react';
+import { Handshake, Mail, Phone } from 'lucide-react';
 
 const gmailComposeUrl = (email: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
@@ -30,6 +30,10 @@ export default function ContactCards() {
 
             <div className="contact-cards-person">
               <h3>Raghavendra BN</h3>
+              <a href="tel:+919619335656">
+                <Phone size={15} aria-hidden="true" />
+                <span>+91 96193 35656</span>
+              </a>
               <a
                 href={gmailComposeUrl('raghavendra.bn@core-mediagroup.com')}
                 target="_blank"
@@ -58,7 +62,7 @@ export default function ContactCards() {
           </div>
         </article>
 
-        <article className={`contact-cards-card contact-cards-salesCard`}>
+        {/* <article className={`contact-cards-card contact-cards-salesCard`}>
           <div className="contact-cards-cardHeading">
             <span className="contact-cards-icon" aria-hidden="true">
               <Mail size={22} />
@@ -88,7 +92,7 @@ export default function ContactCards() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
-        </article>
+        </article> */}
       </div>
     </section>
   );

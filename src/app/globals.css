@@ -1346,7 +1346,7 @@ main {
   top: 0;
   left: 1%;
   z-index: 999;
-  padding: 25px 32px;
+  padding: 18px 32px;
   background: #ebe3e3;
   backdrop-filter: blur(10px);
   border-radius: 0 0 23px 23px;
@@ -1376,7 +1376,7 @@ main {
 
 .navbar-container > .footer-logo1 {
   flex: 0 0 auto;
-  margin: 0;
+  margin: 10px 20px;
   transform: translateX(-0.5cm);
 }
 
@@ -1595,6 +1595,7 @@ main {
 .navbar-actions {
   flex: 0 0 auto;
   display: flex;
+  margin-right: 10px;
   align-items: center;
   gap: 14px;
 }
@@ -1688,7 +1689,7 @@ main {
 
 @media (max-width: 1279px) and (min-width: 993px) {
   .navbar {
-    padding: 23px 20px;
+    padding: 20px 20px;
   }
 
   .navbar-container {
@@ -1872,7 +1873,7 @@ main {
 
 @media (max-width: 480px) {
   .navbar {
-    padding: 21px 14px;
+    padding: 17px 14px;
   }
 
   .navbar.mobile-open .navbar-menu {
@@ -3313,6 +3314,7 @@ main {
 
   .founder-message-detail .founder-btn {
     margin-right: 0;
+    width: 250px;
   }
 
   .founder-message-detail .founder-author {
@@ -3403,7 +3405,7 @@ main {
 
   .founder-message-section:not(.founder-message-detail) .founder-btn {
     position: relative;
-    top: -1cm;
+    /* top: -1cm; */
     width: fit-content;
     max-width: 100%;
     min-height: 44px;
@@ -8772,7 +8774,7 @@ main {
 .blog-listing-hero .blog-breadcrumb {
   position: absolute;
   left: 53px;
-  bottom: 70px;
+  bottom: 50px;
   gap: 4px;
   padding: 5px 12px;
   border-radius: 20px;
@@ -8790,7 +8792,7 @@ main {
 .blog-listing-hero .blog-breadcrumb span {
   margin: 0;
   color: #fff;
-  font-size: 15px;
+  font-size: 18 px;
   font-weight: 600;
   line-height: 1;
 }
@@ -8838,7 +8840,7 @@ main {
 ========================================================= */
 
 .blogpage-section {
-  padding: 56px 20px 36px;
+  padding: 15px 20px 36px;
   background: #f5f1f1;
 }
 
@@ -10105,7 +10107,7 @@ main {
 .registration-section {
   width: 100%;
   min-height: 100vh;
-  padding: 100px 20px;
+  padding: 100px 20px 30px;
   background: linear-gradient(135deg, #d7cccc 0%, #f3ebeb 40%, #f9f3f3 100%);
   display: flex;
   align-items: center;
@@ -10432,7 +10434,7 @@ main {
   }
 
   .registration-btn {
-    width: 100%;
+    width: 60%;
   }
 
   .custom-select-menu {
@@ -10446,7 +10448,7 @@ main {
 .nominate-page-container {
   width: 100%;
   min-height: 100vh;
-  padding: 100px 20px;
+  padding: 100px 20px 30px;
   background: linear-gradient(135deg, #d7cccc 0%, #f3ebeb 40%, #f9f3f3 100%);
   display: flex;
   align-items: center;
@@ -11086,7 +11088,7 @@ main {
   .nominate-btn-add,
   .nominate-btn-primary,
   .nominate-submit {
-    width: 100%;
+    width: 60%;
   }
 
   .nominate-submit-row {
@@ -12854,7 +12856,7 @@ s .dialogues-badge-mark {
 
 .footer-logo {
   position: relative;
-  left: -1cm;
+  /* left: -1cm; */
   top: 1cm;
   display: inline-flex;
   align-items: center;
@@ -13435,6 +13437,8 @@ s .dialogues-badge-mark {
   .footer-description {
     font-size: 13px;
     line-height: 1.7;
+    width: 220px;
+    margin-left: 27px;
   }
 
   .footer-description1 {
@@ -16597,12 +16601,26 @@ s .dialogues-badge-mark {
   color: #242424;
 }
 
-.contact-cards-cards {
+/* .contact-cards-cards {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.9fr);
   gap: 22px;
   width: min(100%, 1160px);
   margin: 0 auto;
+} */
+
+.contact-cards-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+
+.contact-cards-partnershipCard {
+  width: 100%;
+  grid-column: 1 / -1;
 }
 
 .contact-cards-card {

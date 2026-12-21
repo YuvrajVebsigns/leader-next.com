@@ -19,6 +19,9 @@ type CustomDropdownProps = {
   className?: string;
   searchable?: boolean;
   searchInputVisible?: boolean;
+  searchMatchMode?: 'contains' | 'startsWith';
+  searchPlaceholder?: string;
+  searchAriaLabel?: string;
   menuPlacement?: 'auto' | 'bottom';
   disabled?: boolean;
   onChange: (value: string) => void;
@@ -34,6 +37,9 @@ export default function CustomDropdown({
   className,
   searchable = false,
   searchInputVisible = true,
+  searchMatchMode = 'contains',
+  searchPlaceholder = 'Search country or calling code',
+  searchAriaLabel = 'Search country or calling code',
   menuPlacement = 'auto',
   disabled = false,
   onChange,
@@ -50,11 +56,16 @@ export default function CustomDropdown({
   const selectedOption = options.find((option) => option.value === value);
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase();
   const visibleOptions = searchable
-    ? options.filter(
-        (option) =>
-          option.label.toLocaleLowerCase().includes(normalizedQuery) ||
-          option.value.toLocaleLowerCase().includes(normalizedQuery),
-      )
+    ? options.filter((option) => {
+        const label = option.label.toLocaleLowerCase();
+        const optionValue = option.value.toLocaleLowerCase();
+        const matches = (text: string) =>
+          searchMatchMode === 'startsWith'
+            ? text.startsWith(normalizedQuery)
+            : text.includes(normalizedQuery);
+
+        return matches(label) || matches(optionValue);
+      })
     : options;
   const menuId = `${id}-options`;
 
@@ -174,8 +185,8 @@ export default function CustomDropdown({
                 searchInputVisible ? '' : 'custom-dropdown-search-hidden'
               }`}
               value={searchQuery}
-              placeholder="Search country or calling code"
-              aria-label="Search country or calling code"
+              placeholder={searchPlaceholder}
+              aria-label={searchAriaLabel}
               onChange={(event) => {
                 setSearchQuery(event.target.value);
                 setActiveIndex(0);
@@ -251,7 +262,7 @@ export default function CustomDropdown({
           </div>
           {searchable && visibleOptions.length === 0 && (
             <div className="custom-dropdown-no-results" role="status">
-              No matching countries found
+              No matching options found
             </div>
           )}
         </div>
