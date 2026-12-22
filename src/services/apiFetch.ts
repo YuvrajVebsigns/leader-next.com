@@ -14,6 +14,7 @@ export class ApiError extends Error {
 
 interface FetchOptions extends RequestInit {
   requireAuth?: boolean;
+  useProxy?: boolean;
 }
 
 /**
@@ -21,7 +22,7 @@ interface FetchOptions extends RequestInit {
  * Handles headers, generic JSON parsing, and central error throwing.
  */
 export async function apiFetch<T>(endpoint: string, options: FetchOptions = {}): Promise<T> {
-  const { requireAuth = true, headers, ...customConfig } = options;
+  const { requireAuth = true, useProxy = false, headers, ...customConfig } = options;
 
   const config: RequestInit = {
     ...customConfig,
@@ -37,7 +38,7 @@ export async function apiFetch<T>(endpoint: string, options: FetchOptions = {}):
     config.credentials = 'include';
   }
 
-  const url = `${API_BASE_URL}${endpoint}`;
+  const url = useProxy ? endpoint : `${API_BASE_URL}${endpoint}`;
 
   try {
     const response = await fetch(url, config);

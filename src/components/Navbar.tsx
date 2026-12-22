@@ -180,7 +180,7 @@ export default function Navbar() {
           <Image
             src="/assets/logo/leader-next-logo.png"
             alt="Core Media"
-            width={180}
+            width={210}
             height={70}
             priority
           />

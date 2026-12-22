@@ -106,8 +106,8 @@ body {
 
 .scroll-progress-indicator {
   position: fixed;
-  right: 28px;
-  top: 80%;
+  right: calc(28px - 0.3cm);
+  top: calc(80% - 5.5cm);
   transform: translateY(-50%);
   z-index: 9999;
   pointer-events: none;
@@ -149,7 +149,7 @@ body {
 
 @media (max-width: 1024px) {
   .scroll-progress-indicator {
-    right: 28px;
+    right: calc(28px - 0.3cm);
     width: 82px;
     height: 70px;
   }
@@ -162,9 +162,9 @@ body {
 
 @media (max-width: 640px) {
   .scroll-progress-indicator {
-    right: 28px;
+    right: calc(28px - 0.3cm);
     top: auto;
-    bottom: 18px;
+    bottom: calc(18px + 5.5cm);
     transform: none;
 
     /* Nominate page - center red theme */
@@ -1382,7 +1382,7 @@ main {
 
 .navbar-container > .footer-logo1 img {
   display: block;
-  width: 180px;
+  width: 210px;
   height: auto;
 }
 
@@ -1403,6 +1403,7 @@ main {
   flex: 1 1 auto;
   min-width: 0;
   margin-left: 1cm;
+  transform: translateX(-0.5cm);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1697,7 +1698,7 @@ main {
   }
 
   .navbar-container > .footer-logo1 img {
-    width: clamp(120px, 11vw, 155px);
+    width: clamp(150px, 12vw, 190px);
   }
 
   .navbar-menu {
@@ -1751,6 +1752,7 @@ main {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
+    transform: none;
     position: fixed;
     top: 100%;
     left: 2%;
@@ -10132,6 +10134,10 @@ main {
   margin: 1cm auto 0;
 }
 
+.registration-container:has(.cio-crown-registration-wrapper) .registration-back-row {
+  margin-top: 3cm;
+}
+
 .registration-wrapper {
   width: 100%;
   max-width: 800px;
@@ -10213,6 +10219,352 @@ main {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px 30px;
+}
+
+.cio-crown-registration-form {
+  gap: 12px 22px;
+  padding: 20px 30px 24px;
+}
+
+.cio-crown-registration-wrapper {
+  max-width: calc(1000px + 2cm);
+  width: 100%;
+  transform: translateY(2cm);
+}
+
+.registration-section:has(.cio-crown-registration-wrapper) {
+  margin-top: -114px;
+  padding: 134px 20px 20px;
+  align-items: center;
+}
+
+.cio-crown-registration-wrapper .registration-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 28px 28px 0 0;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 35px;
+  row-gap: 22px;
+  padding: 32px 40px 40px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label {
+  grid-template-columns: 130px minmax(0, 1fr);
+  column-gap: 12px;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  border-radius: 10px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label > span {
+  width: 130px;
+  min-width: 130px;
+  white-space: normal;
+  line-height: 1.35;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form input,
+.cio-crown-registration-wrapper .cio-crown-registration-form select,
+.cio-crown-registration-wrapper .cio-crown-registration-form textarea,
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+  height: 46px;
+  border: 1.5px solid #d7d0d0;
+  border-radius: 10px;
+  background: #fff;
+  color: #292727;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form textarea {
+  height: auto;
+  min-height: 90px;
+  border-radius: 10px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 8px;
+  background: transparent;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row select,
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row input {
+  width: 100%;
+  min-width: 0;
+  border: 1.5px solid #d7d0d0;
+  border-radius: 10px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-full-width {
+  grid-column: 1 / -1;
+}
+
+.registration-consent {
+  display: flex !important;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+.registration-consent > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cio-crown-registration-wrapper .cio-field-error {
+  grid-column: 2;
+  display: block;
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  margin-top: 4px;
+  color: #b00020;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.cio-crown-registration-wrapper
+  .cio-crown-registration-form
+  .registration-label
+  > .cio-field-error {
+  width: max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow: visible;
+}
+
+.cio-crown-registration-wrapper .cio-consent-error {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: 4px;
+  color: #b00020;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-consent {
+  font-size: 12px;
+  line-height: 1.35;
+  align-items: center;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-consent > span {
+  line-height: 1.35;
+}
+
+.cio-crown-registration-wrapper
+  .cio-crown-registration-form
+  .registration-consent
+  input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  min-width: 15px;
+  flex-basis: 15px;
+  accent-color: #8e0101;
+  margin-right: 0.5cm;
+  margin-top: 0;
+}
+
+.cio-crown-registration-wrapper .registration-title {
+  padding: 16px 30px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.cio-crown-registration-wrapper
+  .cio-crown-registration-form
+  .registration-label
+  > :not(:first-child) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-personal-email-label {
+  grid-template-columns: 165px minmax(0, 1fr);
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-personal-email-label > span {
+  width: 165px;
+  min-width: 165px;
+  white-space: nowrap;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label,
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+  min-width: 0;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label {
+  display: grid;
+  grid-template-columns: 112px minmax(240px, 1fr);
+  align-items: center;
+  justify-content: start;
+  column-gap: 10px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label > input,
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label > select,
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label > textarea,
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+  width: 100%;
+  max-width: none;
+  justify-self: start;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+  grid-column: 2;
+  width: 100%;
+  grid-template-columns: minmax(105px, 0.45fr) minmax(120px, 0.55fr);
+}
+
+.cio-crown-registration-form input,
+.cio-crown-registration-form select,
+.cio-crown-registration-form textarea {
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.cio-crown-registration-form input,
+.cio-crown-registration-form select,
+.cio-crown-registration-form .custom-select-btn {
+  height: 42px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.cio-crown-registration-form .cio-mobile-row .custom-select-wrap,
+.cio-crown-registration-form .cio-mobile-row .custom-select-btn {
+  width: 100%;
+  min-width: 0;
+}
+
+.cio-crown-registration-wrapper
+  .cio-crown-registration-form
+  .custom-dropdown-countryCode
+  .custom-dropdown-trigger {
+  height: 42px !important;
+  border-radius: 10px !important;
+  font-size: 14px;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form input,
+.cio-crown-registration-wrapper .cio-crown-registration-form select,
+.cio-crown-registration-wrapper .cio-crown-registration-form textarea,
+.cio-crown-registration-wrapper
+  .cio-crown-registration-form
+  .custom-dropdown-countryCode
+  .custom-dropdown-trigger {
+  border-radius: 10px !important;
+}
+
+.cio-crown-registration-form textarea {
+  width: 100%;
+  min-height: 66px;
+  resize: vertical;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  outline: none;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.cio-crown-registration-form .cio-message-field {
+  grid-column: 1 / -1;
+  grid-template-columns: 112px minmax(220px, 1fr);
+}
+
+.cio-crown-registration-form .cio-message-field textarea {
+  grid-column: 2;
+  width: 100%;
+  max-width: none;
+}
+
+.cio-crown-registration-wrapper .registration-button-wrap {
+  margin-top: 8px;
+}
+
+.cio-crown-registration-wrapper .registration-btn {
+  height: 50px;
+}
+
+.cio-mobile-row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.cio-consent-field {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: #585555;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cio-consent-field input {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: #8e0101;
+}
+
+@media (max-width: 640px) {
+  .cio-crown-registration-form {
+    grid-template-columns: 1fr;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .registration-label,
+  .cio-crown-registration-form .cio-message-field {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+
+  .cio-crown-registration-form .cio-message-field,
+  .cio-consent-field,
+  .cio-crown-registration-form .registration-button-wrap {
+    grid-column: 1;
+  }
+
+  .cio-mobile-row {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form .registration-label {
+  grid-template-columns: 130px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.cio-crown-registration-wrapper .cio-crown-registration-form input,
+.cio-crown-registration-wrapper .cio-crown-registration-form select,
+.cio-crown-registration-wrapper .cio-crown-registration-form textarea {
+  border-radius: 10px !important;
+  font-size: 14px;
 }
 
 .registration-label {
@@ -10352,6 +10704,16 @@ main {
   background: #fff;
   color: #7a0d0d;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+.cio-crown-registration-wrapper {
+  transform: none;
+  margin-top: 2.7cm;
+}
+
+.cio-crown-registration-wrapper .registration-popup {
+  top: 110px;
+  right: 24px;
 }
 
 .registration-popup p {
@@ -14963,6 +15325,7 @@ s .dialogues-badge-mark {
 
 .speaker-profile-body {
   text-align: center;
+  margin-top: 0.5cm;
 }
 
 .winner-profile-body::before {
@@ -15359,6 +15722,178 @@ s .dialogues-badge-mark {
   border-color: rgba(164, 0, 0, 0.16);
 }
 
+/* SPEAKER DETAIL REFERENCE DESIGN */
+.speaker-section-block {
+  max-width: 1300px;
+  padding: 20px;
+}
+
+.speaker-section-block .winner-section-grid {
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 26px 28px;
+}
+
+.speaker-section-block--keynote .winner-section-grid {
+  grid-template-columns: repeat(2, 270px);
+  gap: 26px;
+}
+
+.speaker-profile-card {
+  min-height: 310px;
+}
+
+.speaker-section-heading {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin: 26px 0 18px;
+  padding: 2px 0 2px 12px;
+  border-left: 4px solid #8e0101;
+}
+
+.speaker-section-heading h2 {
+  margin: 0;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.speaker-section-heading {
+  height: 1cm;
+  align-items: center;
+}
+
+.speaker-section-block .winner-section-grid {
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 26px 28px;
+}
+
+.speaker-section-block--keynote .winner-section-grid {
+  grid-template-columns: repeat(2, 270px);
+  justify-content: start;
+  gap: 26px;
+}
+
+.speaker-profile-card {
+  position: relative;
+  min-width: 0;
+  min-height: 310px;
+  padding: 18px 18px 16px;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.speaker-profile-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(142, 1, 1, 0.18);
+  box-shadow:
+    0 20px 36px rgba(142, 1, 1, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.06);
+}
+
+.speaker-profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 86px;
+  height: 3px;
+  background: #8e0101;
+  transform: translateX(-50%);
+  transition:
+    left 0.35s ease,
+    width 0.35s ease,
+    height 0.35s ease;
+  z-index: 4;
+}
+
+.speaker-profile-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.speaker-profile-card:hover::before {
+  left: 0;
+  width: 100%;
+  height: 5px;
+  transform: none;
+}
+
+.speaker-profile-card:hover::after {
+  opacity: 0;
+}
+
+.speaker-profile-body {
+  text-align: center;
+}
+
+.speaker-profile-body h3 {
+  margin: 0 0 6px;
+  color: #1f1f1f;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.speaker-profile-role,
+.speaker-profile-company {
+  margin: 0;
+  color: #555;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.speaker-profile-company {
+  margin-top: 3px;
+}
+
+.speaker-profile-card .profile-linkedin {
+  position: static;
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  margin-top: 8px;
+  border-radius: 3px;
+  align-items: center;
+  justify-content: center;
+  background: #0a66c2;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .speaker-section-block .winner-section-grid,
+  .speaker-section-block--keynote .winner-section-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .speaker-section-block .winner-section-grid,
+  .speaker-section-block--keynote .winner-section-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .jury-page {
   min-height: 100vh;
   padding: 120px 20px 0;
@@ -15423,75 +15958,92 @@ s .dialogues-badge-mark {
 
 .jury-card {
   position: relative;
+  min-height: 330px;
   background: #fff;
-  border: 1px solid rgba(142, 1, 1, 0.12);
-  border-radius: 30px;
-  padding: 34px 26px;
+  border: 1px solid #ececec;
+  border-radius: 14px;
+  padding: 24px 26px 28px;
   text-align: center;
   overflow: hidden;
   transition: all 0.4s ease;
   box-shadow:
-    0 18px 45px rgba(142, 1, 1, 0.08),
-    0 3px 10px rgba(0, 0, 0, 0.04);
+    0 14px 28px rgba(0, 0, 0, 0.08),
+    0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .jury-card::before {
   content: '';
   position: absolute;
   top: 0;
-  left: -100%;
-  width: 100%;
-  height: 5px;
-  background: linear-gradient(90deg, #8e0101, #d92d2d, #8e0101);
-  transition: left 0.45s ease;
+  left: 50%;
+  width: 86px;
+  height: 4px;
+  background: #8e0101;
+  transform: translateX(-50%);
+  transition:
+    width 0.35s ease,
+    left 0.35s ease,
+    height 0.35s ease;
+  z-index: 3;
 }
 
 .jury-card::after {
   content: '';
   position: absolute;
-  width: 180px;
-  height: 180px;
-  top: -80px;
-  right: -80px;
-  border-radius: 50%;
-  background: rgba(142, 1, 1, 0.05);
-  transition: all 0.4s ease;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border: 0;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 3;
 }
 
 .jury-card:hover {
-  transform: translateY(-12px);
-  border-color: rgba(142, 1, 1, 0.3);
+  transform: translateY(-6px);
+  border-color: rgba(142, 1, 1, 0.18);
   box-shadow:
-    0 28px 70px rgba(142, 1, 1, 0.18),
-    0 10px 24px rgba(142, 1, 1, 0.1);
+    0 20px 36px rgba(142, 1, 1, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.06);
 }
 
 .jury-card:hover::before {
   left: 0;
+  width: 100%;
+  height: 5px;
+  background: #8e0101;
+  transform: none;
 }
 
 .jury-card:hover::after {
-  transform: scale(1.35);
+  opacity: 0;
 }
 
 .jury-image-wrap {
   position: relative;
   z-index: 2;
-  width: 145px;
-  height: 145px;
-  margin: 0 auto 24px;
-  border-radius: 50%;
-  padding: 6px;
-  background: linear-gradient(135deg, #8e0101, #d92d2d);
+  width: 220px;
+  height: 205px;
+  margin: 12px auto 18px;
+  border: 2px solid #fff;
+  border-radius: 22px 22px 22px 8px;
+  padding: 7px;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px #d8b45b,
+    0 8px 18px rgba(0, 0, 0, 0.08);
 }
 
 .jury-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50%;
+  object-position: center 0.01cm;
+  border: 0;
+  border-radius: 15px 15px 15px 4px;
   background: #fff;
-  border: 4px solid #fff;
 }
 
 .jury-info {
@@ -15500,25 +16052,25 @@ s .dialogues-badge-mark {
 }
 
 .jury-name {
-  margin: 0 0 10px;
-  font-size: 23px;
+  margin: 0 0 8px;
+  font-size: 18px;
   font-weight: 800;
   color: #111;
 }
 
 .jury-position {
-  margin: 0 0 8px;
-  color: #8e0101;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.5;
+  margin: 0 0 5px;
+  color: #3f3f3f;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .jury-company {
   margin: 0;
   color: #555;
-  font-size: 15px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .jury-message {
@@ -17764,15 +18316,18 @@ s .dialogues-badge-mark {
 
   background: #ffffff;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .chatbot-messages::-webkit-scrollbar {
-  width: 4px;
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .chatbot-messages::-webkit-scrollbar-thumb {
-  background: #dddddd;
-  border-radius: 10px;
+  background: transparent;
 }
 
 .chatbot-message-row {
@@ -17817,6 +18372,44 @@ s .dialogues-badge-mark {
   color: #333333;
 
   box-shadow: 0 2px 7px rgba(0, 0, 0, 0.025);
+}
+
+.chatbot-typing {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 52px;
+  min-height: 38px;
+}
+
+.chatbot-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #990000;
+  animation: chatbotTypingBounce 0.8s infinite ease-in-out;
+}
+
+.chatbot-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chatbot-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chatbotTypingBounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
 }
 
 .chatbot-conversation {
@@ -18000,7 +18593,7 @@ s .dialogues-badge-mark {
 
 .chatbot-floating-btn {
   position: fixed;
-  right: 3px;
+  right: 33px !important;
   bottom: 16px;
   z-index: 10001;
 
@@ -18075,7 +18668,7 @@ s .dialogues-badge-mark {
   }
 
   .chatbot-floating-btn {
-    right: 10px;
+    right: 40px !important;
     bottom: 15px;
   }
 }

@@ -354,8 +354,6 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
         <section className="winner-section-block">
           <div className="winner-section-header winner-section-header--centered">
             <h2>TECHNOLOGY ICONS</h2>
-
-            <span>{technologyIcons.length} Members</span>
           </div>
 
           <div className="winner-section-grid">
@@ -376,11 +374,7 @@ export default function WinnerDetailClient({ slug, kicker }: WinnerDetailClientP
 
         testimonialSections.map((section, sectionIndex) => (
           <section key={sectionIndex} className="winner-section-block">
-            <div className="winner-section-header winner-section-header--centered">
-              {/* <h2>{section.title || 'Winner Profiles'}</h2> */}
-
-              <span>{section.testimonials.length} Members</span>
-            </div>
+            <div className="winner-section-header winner-section-header--centered" />
 
             <div className="winner-section-grid">
               {section.testimonials.map((testimonial, index) => (

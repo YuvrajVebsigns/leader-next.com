@@ -232,13 +232,22 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
 
       {speakerSections.length > 0 ? (
         speakerSections.map((section, sectionIndex) => (
-          <section key={sectionIndex} className="winner-section-block">
+          <section
+            key={sectionIndex}
+            className={`winner-section-block speaker-section-block ${
+              /keynote/i.test(section.title) ? 'speaker-section-block--keynote' : ''
+            }`}
+          >
             {/* SECTION HEADER */}
 
-            <div className="winner-section-header winner-section-header--centered">
-              <h2>{section.isPartner ? 'PARTNER SPEAKER' : 'SPEAKERS'}</h2>
-
-              <span>{section.speakers.length} members</span>
+            <div className="speaker-section-heading">
+              <h2>
+                {section.isPartner
+                  ? 'Partner Speaker'
+                  : /keynote/i.test(section.title)
+                    ? 'Keynote Speakers'
+                    : 'Speakers'}
+              </h2>
             </div>
 
             {/* SPEAKER GRID */}
@@ -267,10 +276,7 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
                 const speakerQuote = removeLinkedInUrls(rawSpeakerQuote);
 
                 return (
-                  <article
-                    key={`${section.title}-${index}`}
-                    className="winner-profile-card winner-profile-card--red"
-                  >
+                  <article key={`${section.title}-${index}`} className="speaker-profile-card">
                     {/* =================================
                           SPEAKER IMAGE
                       ================================= */}
@@ -299,15 +305,15 @@ export default function SpeakerDetailClient({ slug }: SpeakerDetailClientProps) 
                           SPEAKER INFORMATION
                       ================================= */}
 
-                    <div className="winner-profile-body speaker-profile-body">
+                    <div className="speaker-profile-body">
                       <h3>{speakerName}</h3>
 
-                      <p className="winner-profile-category">
+                      <p className="speaker-profile-role">
                         {speakerRole ? ` ${speakerRole}` : 'Company info unavailable'}
                       </p>
 
                       {speakerQuote ? (
-                        <p className="winner-profile-company">{speakerQuote}</p>
+                        <p className="speaker-profile-company">{speakerQuote}</p>
                       ) : null}
 
                       {linkedInUrl ? (

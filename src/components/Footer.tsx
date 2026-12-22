@@ -376,7 +376,7 @@ export default function Footer() {
           ========================================= */}
 
           <div className="footer-copy">
-            © 2026 LeaderNext. All Rights Reserved |{' '}
+            Copyright © 2026 LeaderNext. All Rights Reserved |{' '}
             <Link href="/terms-and-conditions" className="footer-terms">
               Terms &amp; Conditions
             </Link>

@@ -32,6 +32,7 @@ async function getNominationStatusResponse(): Promise<NominationStatusResponse> 
   return apiFetch<NominationStatusResponse>(API_ENDPOINTS.WEBSITE.NOMINATION_STATUS, {
     method: 'GET',
     requireAuth: false,
+    useProxy: true,
     cache: 'no-store',
     headers: {
       ...buildWebsiteAuthHeaders(auth),
@@ -74,6 +75,7 @@ async function getNominationOptionsResponse(): Promise<NominationOptions> {
       {
         method: 'GET',
         requireAuth: false,
+        useProxy: true,
         cache: 'no-store',
         headers,
       },
@@ -83,6 +85,7 @@ async function getNominationOptionsResponse(): Promise<NominationOptions> {
       {
         method: 'GET',
         requireAuth: false,
+        useProxy: true,
         cache: 'no-store',
         headers,
       },
@@ -214,6 +217,7 @@ async function postNomination(body: SubmitNominationApiBody) {
   return apiFetch<NominationResponse>(API_ENDPOINTS.WEBSITE.NOMINATIONS, {
     method: 'POST',
     requireAuth: false,
+    useProxy: true,
     cache: 'no-store',
     headers: buildWebsiteAuthHeaders(auth),
     body: JSON.stringify(body),

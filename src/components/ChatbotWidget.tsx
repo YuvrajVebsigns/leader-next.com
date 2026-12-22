@@ -156,24 +156,28 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Bot, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { fetchChatbotFAQs, type ChatbotFAQ } from '@/services/chatbot.service';
 
 interface SelectedQuestion extends ChatbotFAQ {
   id: number;
+  isTyping: boolean;
 }
 
 const QUESTIONS_PER_PAGE = 4;
 
 export default function ChatbotWidget() {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [faqs, setFaqs] = useState<ChatbotFAQ[]>([]);
   const [selectedQuestions, setSelectedQuestions] = useState<SelectedQuestion[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
   const [retryCount, setRetryCount] = useState(0);
   const [currentPage, setCurrentPage] = useState(0);
+  const answerTimersRef = useRef<number[]>([]);
+  const messagesRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     let isActive = true;
@@ -204,6 +208,45 @@ export default function ChatbotWidget() {
     };
   }, [retryCount]);
 
+  useEffect(() => {
+    const timers = answerTimersRef.current;
+
+    return () => {
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  useEffect(() => {
+    const messages = messagesRef.current;
+    if (!messages) return;
+
+    messages.scrollTo({
+      top: messages.scrollHeight,
+      behavior: 'smooth',
+    });
+  }, [selectedQuestions]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function handleOutsideClick(event: PointerEvent) {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+
+      if (
+        panelRef.current?.contains(target) ||
+        (target instanceof Element && target.closest('.chatbot-floating-btn'))
+      ) {
+        return;
+      }
+
+      setIsOpen(false);
+    }
+
+    document.addEventListener('pointerdown', handleOutsideClick);
+    return () => document.removeEventListener('pointerdown', handleOutsideClick);
+  }, [isOpen]);
+
   const totalPages = Math.ceil(faqs.length / QUESTIONS_PER_PAGE);
 
   const visibleFAQs = faqs.slice(
@@ -212,13 +255,24 @@ export default function ChatbotWidget() {
   );
 
   function selectQuestion(faq: ChatbotFAQ) {
+    const id = Date.now() + selectedQuestions.length;
+
     setSelectedQuestions((questions) => [
       ...questions,
       {
         ...faq,
-        id: Date.now() + questions.length,
+        id,
+        isTyping: true,
       },
     ]);
+
+    const timer = window.setTimeout(() => {
+      setSelectedQuestions((questions) =>
+        questions.map((item) => (item.id === id ? { ...item, isTyping: false } : item)),
+      );
+    }, 1000);
+
+    answerTimersRef.current.push(timer);
   }
 
   function previousPage() {
@@ -232,7 +286,7 @@ export default function ChatbotWidget() {
   return (
     <>
       {isOpen && (
-        <section aria-label="CIO Crown Assistant" className="chatbot-panel">
+        <section ref={panelRef} aria-label="CIO Crown Assistant" className="chatbot-panel">
           {/* HEADER */}
           <header className="chatbot-header">
             <div className="chatbot-header-content">
@@ -257,7 +311,12 @@ export default function ChatbotWidget() {
           </header>
 
           {/* CHAT MESSAGES */}
-          <div className="chatbot-messages" aria-live="polite" aria-relevant="additions">
+          <div
+            ref={messagesRef}
+            className="chatbot-messages"
+            aria-live="polite"
+            aria-relevant="additions"
+          >
             {/* WELCOME MESSAGE */}
             <div className="chatbot-message-row">
               <div className="chatbot-avatar">
@@ -279,7 +338,19 @@ export default function ChatbotWidget() {
                     <Bot size={16} />
                   </div>
 
-                  <div className="chatbot-message chatbot-bot-message">{item.answer}</div>
+                  {item.isTyping ? (
+                    <div
+                      className="chatbot-message chatbot-bot-message chatbot-typing"
+                      role="status"
+                      aria-label="Assistant is typing"
+                    >
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  ) : (
+                    <div className="chatbot-message chatbot-bot-message">{item.answer}</div>
+                  )}
                 </div>
               </div>
             ))}
@@ -332,6 +403,7 @@ export default function ChatbotWidget() {
                     key={`${currentPage}-${faq.question}-${index}`}
                     type="button"
                     onClick={() => selectQuestion(faq)}
+                    disabled={selectedQuestions.some((item) => item.isTyping)}
                     className="chatbot-question-btn"
                   >
                     {faq.question}
