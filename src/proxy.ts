@@ -6,6 +6,14 @@ const publicPaths = ['/', '/register', '/forgot-password'];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const hostname = request.nextUrl.hostname.toLowerCase();
+
+  if (pathname === '/nominate' && (hostname === 'localhost' || hostname === '127.0.0.1')) {
+    return NextResponse.redirect(
+      'https://temp-websites-dccai-2026-3wmeyh-84e647-139-59-19-185.sslip.io/nominate',
+      302,
+    );
+  }
 
   // Example: Check for an auth cookie.
   // Replace 'auth_token' with your actual cookie name set by NestJS

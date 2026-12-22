@@ -1376,21 +1376,37 @@ main {
 
 .navbar-container > .footer-logo1 {
   flex: 0 0 auto;
-  margin: 10px 20px;
+  margin: 0;
   transform: translateX(-0.5cm);
 }
 
 .navbar-container > .footer-logo1 img {
   display: block;
-  width: 210px;
-  height: auto;
+  width: 300px;
+  height: 65px;
+  max-width: none;
+  object-fit: contain;
+}
+
+@media (min-width: 993px) {
+  .navbar-container > .footer-logo1 img {
+    width: 300px;
+    height: 65px;
+  }
+}
+
+@media (min-width: 993px) and (resolution: 0.9dppx) {
+  .navbar-container > .footer-logo1 img {
+    width: 330px;
+    height: 71.5px;
+  }
 }
 
 /* LOGO */
 
 .navbar-logo {
-  width: 60px;
-  height: auto;
+  width: 70px;
+  height: 80px;
   margin-left: 20px;
   display: flex;
   align-items: center;
@@ -1695,10 +1711,6 @@ main {
 
   .navbar-container {
     gap: clamp(8px, 1vw, 14px);
-  }
-
-  .navbar-container > .footer-logo1 img {
-    width: clamp(150px, 12vw, 190px);
   }
 
   .navbar-menu {
@@ -3564,12 +3576,45 @@ main {
 
 .leadernext-eyebrow {
   display: inline-block;
-  color: var(--leader-red);
-  font-size: 15px;
-  font-weight: 800;
+  color: Black;
+  font-size: 25px;
+  font-weight: 700;
   letter-spacing: 2.5px;
   margin-bottom: 12px;
-  text-transform: uppercase;
+  text-transform: none;
+  cursor: default;
+  position: relative;
+  transition:
+    transform 0.3s ease,
+    letter-spacing 0.3s ease,
+    color 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+.leadernext-eyebrow::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 76%;
+  height: 3px;
+  background: #8e0101;
+  transform: translateX(-50%);
+  transition: width 0.35s ease;
+}
+
+.leadernext-eyebrow:hover,
+.leadernext-eyebrow:focus-visible {
+  color: black;
+  letter-spacing: 4px;
+  transform: translateY(-4px);
+  text-shadow: 0 8px 18px rgba(142, 1, 1, 0.18);
+  outline: none;
+}
+
+.leadernext-eyebrow:hover::after,
+.leadernext-eyebrow:focus-visible::after {
+  width: 100%;
 }
 
 .leadernext-about-header h2 {
@@ -15859,12 +15904,13 @@ s .dialogues-badge-mark {
 .speaker-profile-company {
   margin: 0;
   color: #555;
-  font-size: 11px;
-  line-height: 1.35;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .speaker-profile-company {
   margin-top: 3px;
+  font-weight: 700;
 }
 
 .speaker-profile-card .profile-linkedin {

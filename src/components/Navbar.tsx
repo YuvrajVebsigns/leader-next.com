@@ -180,8 +180,8 @@ export default function Navbar() {
           <Image
             src="/assets/logo/leader-next-logo.png"
             alt="Core Media"
-            width={210}
-            height={70}
+            width={300}
+            height={65}
             priority
           />
         </Link>
@@ -486,13 +486,15 @@ export default function Navbar() {
           >
             Registration
           </Link>
-          <Link
-            href="/nominate"
-            className={`nav-link ${pathname === '/nominate' ? 'active' : ''}`}
+          <a
+            href="https://temp-websites-dccai-2026-3wmeyh-84e647-139-59-19-185.sslip.io/nominate"
+            className="nav-link"
+            target="_blank"
+            rel="noopener noreferrer"
             onClick={closeAllMenus}
           >
             Nomination
-          </Link>
+          </a>
 
           {/* <Link
             href="/contact-us"
