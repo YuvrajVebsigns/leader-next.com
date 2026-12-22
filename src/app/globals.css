@@ -10865,6 +10865,120 @@ main {
     max-height: 75px;
   }
 }
+
+@media (max-width: 768px) {
+  .registration-section:has(.cio-crown-registration-wrapper) {
+    margin-top: 0;
+    padding: 96px 10px 24px;
+  }
+
+  .registration-container:has(.cio-crown-registration-wrapper) {
+    width: 100%;
+  }
+
+  .registration-container:has(.cio-crown-registration-wrapper) .registration-back-row {
+    margin-top: 12px;
+  }
+
+  .cio-crown-registration-wrapper {
+    max-width: 100%;
+    margin-top: 12px;
+    transform: none;
+  }
+
+  .cio-crown-registration-wrapper .registration-title {
+    padding: 16px 12px;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px 14px 18px;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .registration-label,
+  .cio-crown-registration-form .cio-message-field {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .registration-label > span,
+  .cio-crown-registration-wrapper .cio-crown-registration-form .cio-personal-email-label > span {
+    width: auto;
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form input,
+  .cio-crown-registration-wrapper .cio-crown-registration-form select,
+  .cio-crown-registration-wrapper .cio-crown-registration-form textarea,
+  .cio-crown-registration-wrapper
+    .cio-crown-registration-form
+    .custom-dropdown-countryCode
+    .custom-dropdown-trigger {
+    width: 100%;
+    max-width: none;
+    height: 44px;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form textarea {
+    min-height: 82px;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row {
+    grid-column: 1;
+    grid-template-columns: minmax(100px, 0.38fr) minmax(0, 0.62fr);
+    width: 100%;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row input,
+  .cio-crown-registration-wrapper .cio-crown-registration-form .cio-mobile-row select {
+    height: 44px;
+  }
+
+  .cio-crown-registration-form .cio-message-field textarea,
+  .cio-crown-registration-form .registration-full-width,
+  .cio-consent-field,
+  .cio-crown-registration-form .registration-button-wrap {
+    grid-column: 1;
+  }
+
+  .cio-crown-registration-wrapper .cio-field-error,
+  .cio-crown-registration-wrapper
+    .cio-crown-registration-form
+    .registration-label
+    > .cio-field-error {
+    grid-column: 1;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+  }
+
+  .cio-crown-registration-wrapper .cio-crown-registration-form .registration-consent {
+    align-items: flex-start;
+  }
+
+  .cio-crown-registration-wrapper
+    .cio-crown-registration-form
+    .registration-consent
+    input[type='checkbox'] {
+    margin-right: 8px;
+  }
+
+  .cio-crown-registration-wrapper .registration-button-wrap {
+    width: 100%;
+  }
+
+  .cio-crown-registration-wrapper .registration-btn {
+    width: 100%;
+    height: 46px;
+  }
+}
 /* =========================================
    NOMINATE PAGE
 ========================================= */
