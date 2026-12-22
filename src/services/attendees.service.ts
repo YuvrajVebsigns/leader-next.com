@@ -122,6 +122,7 @@ async function postAttendeeRegistration(
   return apiFetch<RegistrationResponse>(API_ENDPOINTS.WEBSITE.ATTENDEES.REGISTER, {
     method: 'POST',
     requireAuth: false,
+    useProxy: true,
     headers: buildWebsiteAuthHeaders(auth),
     body: JSON.stringify(body),
   });

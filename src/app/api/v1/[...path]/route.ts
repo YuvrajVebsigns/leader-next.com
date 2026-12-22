@@ -38,17 +38,34 @@ async function proxyRequest(request: NextRequest) {
     init.body = await request.arrayBuffer();
   }
 
-  const response = await fetch(upstreamUrl, init);
-  const responseHeaders = new Headers(response.headers);
-  responseHeaders.set('cache-control', 'no-store, max-age=0');
-  responseHeaders.delete('content-encoding');
-  responseHeaders.delete('content-length');
-  responseHeaders.delete('transfer-encoding');
+  try {
+    const response = await fetch(upstreamUrl, init);
+    const responseHeaders = new Headers(response.headers);
+    responseHeaders.set('cache-control', 'no-store, max-age=0');
+    responseHeaders.delete('content-encoding');
+    responseHeaders.delete('content-length');
+    responseHeaders.delete('transfer-encoding');
 
-  return new NextResponse(response.body, {
-    status: response.status,
-    headers: responseHeaders,
-  });
+    return new NextResponse(response.body, {
+      status: response.status,
+      headers: responseHeaders,
+    });
+  } catch (error: unknown) {
+    const detail = error instanceof Error ? error.message : 'Unable to reach the API server.';
+    return NextResponse.json(
+      {
+        success: false,
+        message: 'Unable to reach the API server.',
+        detail,
+      },
+      {
+        status: 502,
+        headers: {
+          'cache-control': 'no-store, max-age=0',
+        },
+      },
+    );
+  }
 }
 
 export async function GET(request: NextRequest) {
