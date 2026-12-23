@@ -2224,7 +2224,7 @@ main {
   align-items: center;
   gap: 12px;
   white-space: nowrap;
-  max-width: 360px;
+  max-width: 380px;
   width: auto;
   padding: 14px 16px;
   border-radius: 14px;
@@ -3977,7 +3977,7 @@ main {
   display: inline-block;
   margin: 0 0 24px;
   color: #171717;
-  font-size: clamp(12px, 3vw, 24px);
+  font-size: clamp(19px, 3vw, 24px);
   font-weight: 540;
   line-height: 1.2;
   letter-spacing: -1px;

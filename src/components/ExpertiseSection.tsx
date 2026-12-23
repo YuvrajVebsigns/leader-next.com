@@ -41,7 +41,7 @@ export default function AboutUsSection() {
       <div className="leadernext-about-container">
         <div className="leadernext-about-header" data-mobile-scroll-reveal>
           <span className="leadernext-eyebrow" tabIndex={0}>
-            About
+            ABOUT
           </span>
           {/* <h2>
             LeaderNext 2026
